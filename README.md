@@ -9,7 +9,8 @@
 
 ## Datos
 - **Garmin Connect** del autor: 388 días (10-11-2025 a 02-12-2026), 377 actividades válidas de natación, ciclismo y carrera, con zonas de FC, más FC en reposo, estrés y Body Battery diarios. Se descargan con un sincronizador diario basado en [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) y **no se publican**. El proyecto lee la carpeta local (variable `GARMIN_DATA`, por defecto `~/Downloads/garmin/data`). No se usan coordenadas GPS ni nombres de lugar.
-- **Resultados oficiales** (`data/carreras_oficiales.csv`): tiempos por segmento del Sprint Calima Lake (Copa Colombia, 25-10-2026, aliencrono.com) y del Olímpico 5150 Barranquilla (06-09-2026, app IRONMAN).
+- **Triatlones** (`data/carreras_oficiales.csv`): tiempos oficiales por segmento del Sprint Calima Lake (Copa Colombia, 25-10-2026, aliencrono.com) y del Olímpico 5150 Barranquilla (06-09-2026, app IRONMAN).
+- **Todas las competencias** (`data/competencias.csv`): los dos triatlones, el Duatlón Palermo (25-04-2026) y el Duatlón Valledupar (16-08-2026) con tiempos del reloj por segmento, 1500 m (4:20) y 5000 m (17:28) en pista en Cartagena (07 y 08-05-2026, reportados por el atleta), 3000 m obstáculos (no se usa) y el 5K Corre con un Norte (30-08-2026, reloj). Sus actividades de Garmin cuentan como carga, pero no como entrenamiento al medir la capacidad.
 - **Limitaciones:** el reloj no mide VFC ni Training Readiness; el sueño solo aparece en 21 días; la natación se hizo casi siempre sin reloj (11 sesiones registradas), así que su volumen se declara no observado y se modela por rendimiento: tiempos oficiales en aguas abiertas y ritmo de piscina como referencia.
 
 ## Metodología
@@ -29,15 +30,16 @@ Resultados:
 - **FC en reposo:** alerta (+5 ppm) en el 11 % de los días; señal débil sobre la carga de los días siguientes.
 
 ### Fase 3 – Modelo de tiempo final (`src/modelo_tiempo.py`, `notebooks/02_modelo.ipynb`)
-- Tiempo por segmento = distancia ÷ (capacidad × factor de competencia). Capacidad: percentil 90 de las 8 semanas previas (bici ≥ 15 km; carrera ≥ 1 km llevada a la distancia de carrera con Riegel; natación, ritmo mediano de piscina). Factor: velocidad oficial ÷ capacidad, calibrado con carreras anteriores.
+- Tiempo por segmento = distancia ÷ (capacidad × factor de competencia). Capacidad: percentil 90 de las 8 semanas previas (bici ≥ 15 km; carrera ≥ 1 km llevada a la distancia de carrera con Riegel; natación, ritmo mediano de piscina). Factor: velocidad en competencia ÷ capacidad, calibrado por tipo de segmento (bici, carrera tras la bici, carrera sin fatiga, natación) con las competencias anteriores.
 - Monte Carlo de 10 000 carreras: bootstrap de las sesiones, variación del factor y estado de forma del día común a las tres disciplinas.
-- Validación con origen móvil frente a B1 (ritmo medio de entrenamiento) y B2 (persistencia de la última carrera).
+- Validación con origen móvil sobre 11 segmentos de competencia y el sprint completo, frente a B1 (ritmo medio de entrenamiento) y B2 (persistencia de la competencia anterior del mismo tipo). Métricas: MAPE (primaria), MAE, RMSE, sesgo y cobertura del intervalo del 80 %.
 
 Resultados:
-- Sprint de Calima predicho solo con datos previos: **47 s de error medio por segmento**, frente a 106 s de B1 (−56 %) y 68 s de B2 (−31 %); +29 s en el total (0,7 %), dentro del intervalo del 80 %.
-- Factor de competencia estable entre carreras: bici 1,03–1,07; carrera a pie 0,85–0,88; natación 0,82–0,85.
-- Riesgo de descalificación por tiempo < 1 % con cortes por encima de 1:25:35 (sprint) y 2:49:10 (olímpico): para este atleta la rama es prácticamente nula.
-- Límite: una sola carrera de validación; el recorrido no está en el modelo.
+- **11 segmentos predichos sin datos del futuro: MAPE de 5,7 %**, frente a 6,8 % de B2 (−16 %) y 29,1 % de B1 (−80 %); MAE de 61 s frente a 86 s de B2 (−29 %). 10 de 11 tiempos reales dentro del intervalo del 80 %.
+- Sprint de Calima predicho completo: 1:12:15 frente a 1:12:07 reales (+8 s); 34 s de error por segmento frente a 68 s de B2 y 120 s de B1.
+- Factor de competencia por tipo: bici 1,04–1,11; carrera tras la bici 0,83–0,97; carrera sin fatiga 0,91–1,20; natación 0,82–0,85.
+- Riesgo de descalificación por tiempo < 1 % con cortes por encima de 1:24:46 (sprint) y 2:47:35 (olímpico): para este atleta la rama es prácticamente nula.
+- Límites: 11 predicciones (pocas para pruebas de significancia); tiempos de distinta fuente (oficial, reloj, reportado); el recorrido no está en el modelo.
 
 
 ### Fase 4 – Árbol de riesgos cuantificado (`src/riesgos.py`, `notebooks/03_riesgos.ipynb`)
@@ -48,7 +50,7 @@ Resultados:
 Resultados (Sprint Calima):
 - **La lesión es el único riesgo en rojo** (6–11 %); planificar la carga (ACWR ≤ 1,3) lo baja 25 %, de 11,0 % a 8,2 %.
 - El ahogamiento, el riesgo principal de Organiza, tiene < 2 en 100 000: amarillo solo por su consecuencia.
-- Enfermar en la última semana: 1,3–8,8 %. Descalificación por tiempo: 0,03 % con un corte de 1:30.
+- Enfermar en la última semana: 1,3–8,8 %. Descalificación por tiempo: 0,02 % con un corte de 1:30.
 - 4 de las 6 ramas se pueden cuantificar; equipo y llegada siguen siendo cualitativas.
 
 ### Fase 5 – Tablero interactivo (`src/exportar_tablero.py` → `interactivo/tablero.html`)
@@ -71,7 +73,8 @@ jupyter nbconvert --to notebook --execute notebooks/01_eda.ipynb
 
 ## Estructura
 ```
-data/carreras_oficiales.csv   resultados oficiales por segmento
+data/carreras_oficiales.csv   triatlones: tiempos oficiales por segmento
+data/competencias.csv         todas las competencias por segmento (triatlón, duatlón, pista, calle)
 data/raw/, data/processed/    datos personales (no se suben)
 notebooks/01_eda.ipynb        análisis exploratorio
 notebooks/02_modelo.ipynb     modelo de tiempo final y validación

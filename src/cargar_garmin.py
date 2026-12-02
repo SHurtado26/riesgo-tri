@@ -81,6 +81,11 @@ def cargar_actividades(garmin_dir: Path = config.GARMIN_DATA) -> pd.DataFrame:
 
     df["trimp"] = _trimp(df)
     df["es_transicion"] = _marcar_transiciones(df)
+    # Segmentos de competencia (data/competencias.csv): cuentan como carga, pero no como
+    # entrenamiento al medir la capacidad, porque son esfuerzos de carrera.
+    comp = pd.read_csv(config.ROOT / "data" / "competencias.csv")
+    ids = set(comp["garmin_id"].dropna().astype("int64"))
+    df["es_competencia"] = df["id"].isin(ids)
     return df.sort_values("inicio").reset_index(drop=True)
 
 

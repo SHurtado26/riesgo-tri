@@ -1,0 +1,17 @@
+fecha,evento,tipo,segmento,distancia_km,tiempo_s,fuente,garmin_id,validar
+2026-04-25,Duatlón Palermo,carrera_fresca,carrera 1,4.57,988,reloj Garmin,22656164403,si
+2026-04-25,Duatlón Palermo,ciclismo,ciclismo,19.97,1828,reloj Garmin,22656168232,si
+2026-04-25,Duatlón Palermo,carrera_tras_bici,carrera 2,2.05,449,reloj Garmin,22656169696,si
+2026-05-07,1500 m en pista (Cartagena),carrera_fresca,1500 m,1.5,260,tiempo reportado por el atleta,22798666510,si
+2026-05-08,5000 m (Cartagena),carrera_fresca,5000 m,5.0,1048,tiempo reportado por el atleta,22807874442,si
+2026-05-08,3000 m obstáculos (Cartagena),otra,3000 m obstáculos,3.0,647,perfil del atleta (10:47.0),22810818375,no
+2026-08-16,Duatlón Valledupar,carrera_fresca,carrera 1,5.01,1118,reloj Garmin,23998382867,si
+2026-08-16,Duatlón Valledupar,ciclismo,ciclismo,20.03,1987,reloj Garmin,23998386425,si
+2026-08-16,Duatlón Valledupar,carrera_tras_bici,carrera 2,5.01,1237,reloj Garmin,23998388770,si
+2026-08-30,Corre con un Norte 5K,carrera_fresca,5 km,5.2,1131,reloj Garmin,24171040301,si
+2026-09-06,Olímpico 5150 Barranquilla,natacion,natación,1.5,1469,oficial (app IRONMAN),,si
+2026-09-06,Olímpico 5150 Barranquilla,ciclismo,ciclismo,40,3976,oficial (app IRONMAN),24261187775,si
+2026-09-06,Olímpico 5150 Barranquilla,carrera_tras_bici,carrera,9.85,2714,oficial (app IRONMAN),24261206364,si
+2026-10-25,Sprint Calima Lake (Copa Colombia),natacion,natación,0.75,754.689,oficial (aliencrono.com),,si
+2026-10-25,Sprint Calima Lake (Copa Colombia),ciclismo,ciclismo,20,2135.972,oficial (aliencrono.com),,si
+2026-10-25,Sprint Calima Lake (Copa Colombia),carrera_tras_bici,carrera,5,1227.12,oficial (aliencrono.com),,si

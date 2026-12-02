@@ -33,7 +33,7 @@ Estudiante de Ciencia de Datos, Universidad del Norte · Triatleta de la Liga de
 
 ## Datos
 - **Un año de entrenamiento real** del autor en Garmin (noviembre de 2025 a diciembre de 2026): 172 sesiones de ciclismo, 194 de carrera, FC en reposo y estrés diarios. La natación se hizo casi siempre sin reloj, así que se modela por rendimiento y no por volumen.
-- **Resultados oficiales** por segmento de dos carreras de 2026: el Sprint Calima Lake (Copa Colombia) y el Olímpico 5150 Barranquilla.
+- **8 competencias de 2026** para calibrar y validar: dos triatlones con tiempos oficiales por segmento (Sprint Calima Lake, Copa Colombia, y Olímpico 5150 Barranquilla), dos duatlones, un 1500 m, un 5000 m y un 3000 m obstáculos en pista, y un 5K de calle.
 
 Los datos personales de Garmin no se publican; los notebooks se muestran con sus resultados guardados.
 

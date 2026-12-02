@@ -27,7 +27,8 @@ def datos() -> dict:
     dia = pd.read_csv(config.DATA_PROCESSED / "diario.csv", parse_dates=["fecha"], index_col="fecha")
     car = mt.cargar_carreras()
     hoy = dia.index.max() + pd.Timedelta(days=1)
-    sup = mt.Supuestos(sigma_factor=mt.sigma_empirica(mt.factores(act, car)))
+    sup = mt.Supuestos()
+    fac = mt.factores(act)
 
     out = {"fecha_datos": str(dia.index.max().date()), "distancias": {}}
     enf = rz.TASAS["enfermedad_1000d"]["valor"]
@@ -36,7 +37,7 @@ def datos() -> dict:
     out["natacion"] = rz.riesgo_natacion_grave()
 
     for d in ("sprint", "olimpico"):
-        sim = mt.predecir(act, hoy, d, car, sup, dist=mt.DIST_NOMINAL[d])
+        sim = mt.predecir(act, hoy, d, sup, dist=mt.DIST_NOMINAL[d], fac=fac, carreras=car)
         real = car[car["distancia"] == d].iloc[0]
         les = {}
         for clave, tasa in (("alta", rz.TASAS["lesion_1000h_temporada"]["valor"]), ("baja", rz.TASAS["lesion_1000h_general"]["valor"])):
