@@ -3,351 +3,287 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Día de carrera: el riesgo de no terminar un triatlón</title>
+<title>Riesgo de no terminar un triatlón · Tablero</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&family=Roboto+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Tablero no técnico con estética de día de carrera: carriles por disciplina (natación azul,
-   bici naranja, carrera verde), dorsales, cronómetro y línea de meta a cuadros. */
+/* Tablero no técnico con estética de app de entrenamiento: feed de tarjetas blancas,
+   cifras grandes, etiquetas pequeñas y un solo acento cálido usado con moderación. */
 :root {
-  --night: #0a1a2f; --night-2: #11294a; --lane: #1d4f86;
-  --bg: #f3f5f8; --surface: #ffffff; --fg: #0e1726; --muted: #5a6676; --line: #dde3ea;
-  --swim: #1f8fe0; --bike: #ff6b1a; --run: #17b26a; --trans: #8a96a6;
-  --hot: #ff3b30; --hot-soft: #ffe3e1; --warm: #f5a300; --warm-soft: #fff1cc; --cool: #17b26a; --cool-soft: #dcf5e8;
-  --gray: #a7b1be; --gray-soft: #eef1f5; --volt: #d7ff3a;
-  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --body: "Barlow", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: "Roboto Mono", ui-monospace, Consolas, monospace;
+  --bg: #f5f5f7; --card: #ffffff; --fg: #1c1c1e; --muted: #6e6e73; --faint: #a1a1a6; --line: #e5e5ea; --soft: #f0f0f3;
+  --accent: #f0561d; --accent-soft: #fdebe3;
+  --swim: #3d8bc7; --bike: #d9822b; --run: #3a9d76; --trans: #b8b8bf;
+  --hi: #d6453d; --hi-soft: #fbe7e5; --mid: #c98a12; --mid-soft: #fbf1dc; --lo: #3a9d76; --lo-soft: #e3f3ec;
+  --font: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #07111f; --surface: #0f1d31; --fg: #eef3f9; --muted: #9eacbd; --line: #22344d;
-    --hot-soft: #3d1715; --warm-soft: #3a2c0b; --cool-soft: #0f3324; --gray-soft: #17263b;
+    --bg: #0f0f11; --card: #1a1a1d; --fg: #f2f2f4; --muted: #a1a1a8; --faint: #6e6e76; --line: #2a2a2f; --soft: #232327;
+    --accent-soft: #3a1d12; --trans: #55555c;
+    --hi-soft: #3a1b19; --mid-soft: #362a10; --lo-soft: #14302a;
     color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
-a { color: inherit; text-underline-offset: 3px; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
-.wrap { max-width: 1000px; margin: 0 auto; padding-inline: max(18px, env(safe-area-inset-left, 0px)); }
-h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 0.98; margin: 0; text-transform: uppercase; letter-spacing: 0.01em; }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
 
-/* ---------- Salida (hero) ---------- */
-.hero { background: var(--night); color: #fff; position: relative; overflow: hidden; }
-.hero::before { /* líneas de carril de piscina */
-  content: ""; position: absolute; inset: 0; opacity: 0.18;
-  background: repeating-linear-gradient(180deg, transparent 0 62px, var(--lane) 62px 66px);
-}
-.hero::after { /* franja de las tres disciplinas */
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
-  background: linear-gradient(90deg, var(--swim) 0 33.3%, var(--bike) 33.3% 66.6%, var(--run) 66.6%);
-}
-.hero .wrap { position: relative; padding-block: 2.4rem 3rem; display: grid; gap: 1.4rem; }
-.kicker { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #b9c8db; }
-.kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 0 4px rgba(215,255,58,.18); }
-.hero h1 { font-size: clamp(2.6rem, 7.6vw, 5.2rem); font-style: italic; }
-.hero h1 em { font-style: italic; color: var(--volt); }
-.hero .lede { max-width: 60ch; margin: 0; font-size: 1.12rem; color: #d3deeb; }
-.hero .lede strong { color: #fff; }
+/* Barra superior */
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.topbar .in { max-width: 760px; margin: 0 auto; padding: 0.75rem max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 700; letter-spacing: -0.01em; }
+.brand .mark { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); display: grid; place-items: center; }
+.brand .mark svg { width: 14px; height: 14px; color: #fff; }
+.seg { display: inline-flex; background: var(--soft); border-radius: 8px; padding: 3px; }
+.seg button { font: 600 0.85rem var(--font); border: 0; background: transparent; color: var(--muted); padding: 0.4rem 0.85rem; border-radius: 6px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
-.toggle { display: inline-flex; background: var(--night-2); border: 1px solid #2c4a72; border-radius: 999px; padding: 4px; gap: 4px; justify-self: start; }
-.toggle button { font: 700 1rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
-  border: 0; border-radius: 999px; padding: 0.6rem 1.15rem; background: transparent; color: #c7d4e4; }
-.toggle button small { font: 500 0.72rem var(--mono); letter-spacing: 0; text-transform: none; opacity: 0.8; margin-left: 0.35rem; }
-.toggle button[aria-pressed="true"] { background: var(--volt); color: var(--night); }
+.feed { max-width: 760px; margin: 0 auto; padding: 1.2rem max(16px, env(safe-area-inset-left, 0px)) 2rem; display: grid; gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.3rem; }
+.card > h2 { font-size: 1.05rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.card > .sub { color: var(--muted); font-size: 0.92rem; margin: 0.25rem 0 0; max-width: 62ch; }
+.label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 
-/* Dorsales */
-.bibs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.bib { background: #fff; color: var(--night); border-radius: 10px; padding: 0.8rem 1rem 0.9rem; position: relative; box-shadow: 0 6px 0 rgba(0,0,0,.25); transform: rotate(-0.6deg); }
-.bib:nth-child(2) { transform: rotate(0.5deg); } .bib:nth-child(3) { transform: rotate(-0.3deg); }
-.bib::before, .bib::after { /* perforaciones de los ganchos */
-  content: ""; position: absolute; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--night); opacity: .85;
-}
-.bib::before { left: 10px; } .bib::after { right: 10px; }
-.bib .top { font: 700 0.72rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; color: #fff; border-radius: 4px; padding: 0.2rem 0; margin: 0.6rem 0 0.5rem; }
-.bib.b1 .top { background: var(--swim); } .bib.b2 .top { background: var(--run); } .bib.b3 .top { background: var(--hot); }
-.bib .big { font: 800 clamp(2.4rem, 6.2vw, 3.4rem)/1 var(--display); text-align: center; font-variant-numeric: tabular-nums; }
-.bib .sub { font-size: 0.85rem; color: #4b5869; text-align: center; margin-top: 0.3rem; line-height: 1.3; }
+/* Actividad principal */
+.athlete { display: flex; align-items: center; gap: 0.75rem; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--soft); color: var(--muted); display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; }
+.athlete .who { font-weight: 600; }
+.athlete .meta { font-size: 0.82rem; color: var(--muted); }
+.title { font-size: clamp(1.45rem, 4vw, 1.9rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin: 0.9rem 0 0.35rem; }
+.desc { color: var(--muted); margin: 0; max-width: 62ch; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.1rem; border-top: 1px solid var(--line); }
+.stat { padding: 0.9rem 0 0.2rem; display: grid; gap: 0.15rem; }
+.stat + .stat { padding-left: 1rem; border-left: 1px solid var(--line); }
+.stat .v { font-size: clamp(1.5rem, 4.6vw, 2rem); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat .v.acc { color: var(--accent); }
+.stat .d { font-size: 0.8rem; color: var(--muted); }
+.legs { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; margin-top: 1.1rem; }
+.legs div { transition: flex-grow .4s; }
+.legs-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; margin-top: 0.6rem; font-size: 0.84rem; color: var(--muted); }
+.legs-key span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legs-key svg { width: 16px; height: 16px; }
+.legs-key b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* Recorrido proporcional */
-.course { display: grid; gap: 0.45rem; }
-.course .label { font: 600 0.75rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #9fb1c7; }
-.strip { display: flex; height: 54px; border-radius: 8px; overflow: hidden; background: var(--night-2); }
-.strip .leg { display: flex; align-items: center; gap: 0.45rem; padding-inline: 0.6rem; color: #fff; min-width: 0; white-space: nowrap; overflow: hidden; transition: flex-grow .4s; }
-.strip .leg svg { flex: none; width: 24px; height: 24px; }
-.strip .leg b { font: 800 1.15rem var(--display); }
-.strip .leg span { font: 500 0.8rem var(--mono); opacity: 0.9; }
-.strip .t { background: repeating-linear-gradient(45deg, #3a4a60 0 6px, #2d3b4f 6px 12px); justify-content: center; padding: 0; }
-.strip .t span { font-size: 0.65rem; }
-
-/* ---------- Secciones ---------- */
-section.leg-section { padding-block: 3rem; border-bottom: 1px solid var(--line); display: grid; gap: 1.1rem; }
-.cp { display: flex; align-items: center; gap: 0.7rem; }
-.cp .flag { font: 700 0.75rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--night); background: var(--volt); padding: 0.25rem 0.6rem; border-radius: 4px; }
-.cp .km { font: 600 0.75rem var(--mono); color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-section.leg-section h2 { font-size: clamp(2rem, 5vw, 3rem); font-style: italic; }
-section.leg-section > p { margin: 0; max-width: 66ch; color: var(--muted); }
-section.leg-section > p strong { color: var(--fg); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; }
-
-/* Tablero de resultados (riesgos) */
-.board { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.row { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 9.5rem 6.5rem; gap: 0.9rem; align-items: center; padding: 0.85rem 1rem; border-top: 1px solid var(--line); }
-.row:first-child { border-top: 0; }
-.row.head { background: var(--night); color: #c7d4e4; font: 600 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding-block: 0.55rem; }
-.pos { font: 800 1.9rem/1 var(--display); font-style: italic; text-align: center; }
-.risk-name { font-weight: 700; line-height: 1.2; }
-.risk-name small { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; margin-top: 0.15rem; }
-.prob { font: 700 1.25rem var(--mono); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pill { justify-self: end; font: 700 0.78rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.35rem; }
-.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.pill.Rojo { background: var(--hot-soft); color: var(--hot); } .pill.Amarillo { background: var(--warm-soft); color: #b77900; }
-.pill.Verde { background: var(--cool-soft); color: #0d8a50; } .pill.Gris { background: var(--gray-soft); color: var(--muted); }
-@media (prefers-color-scheme: dark) { .pill.Amarillo { color: var(--warm); } .pill.Verde { color: var(--cool); } }
-.row.top1 { background: linear-gradient(90deg, var(--hot-soft), transparent 60%); }
+/* Tabla de riesgos */
+.list { margin-top: 0.9rem; }
+.item { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; padding: 0.8rem 0; border-top: 1px solid var(--line); }
+.item .rk { color: var(--faint); font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+.item .nm { font-weight: 600; line-height: 1.3; }
+.item .nm small { display: block; font-weight: 400; color: var(--muted); font-size: 0.84rem; margin-top: 0.1rem; }
+.item .rt { text-align: right; display: grid; gap: 0.2rem; justify-items: end; }
+.item .p { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.badge { font-size: 0.72rem; font-weight: 600; padding: 0.12rem 0.5rem; border-radius: 999px; display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge.Rojo { background: var(--hi-soft); color: var(--hi); } .badge.Amarillo { background: var(--mid-soft); color: var(--mid); }
+.badge.Verde { background: var(--lo-soft); color: var(--lo); } .badge.Gris { background: var(--soft); color: var(--muted); }
 
 /* Controles */
-.controls { display: grid; gap: 1.1rem; }
+.ctrls { display: grid; gap: 1rem; margin-top: 1rem; }
 .ctrl { display: grid; gap: 0.45rem; }
-.ctrl .q { font: 700 1.25rem var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
-.ctrl .help { font-size: 0.9rem; color: var(--muted); margin: 0; }
-.seg-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.seg-btns button { font: 600 0.95rem var(--body); cursor: pointer; padding: 0.55rem 1rem; border-radius: 999px;
-  border: 2px solid var(--line); background: var(--surface); color: var(--fg); }
-.seg-btns button:hover { border-color: var(--fg); }
-.seg-btns button[aria-pressed="true"] { background: var(--night); border-color: var(--night); color: #fff; }
-@media (prefers-color-scheme: dark) { .seg-btns button[aria-pressed="true"] { background: var(--volt); border-color: var(--volt); color: var(--night); } }
+.ctrl .q { font-weight: 600; font-size: 0.95rem; }
+.ctrl .help { font-size: 0.84rem; color: var(--muted); margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chips button { font: 500 0.88rem var(--font); border: 1px solid var(--line); background: var(--card); color: var(--fg); padding: 0.42rem 0.85rem; border-radius: 999px; cursor: pointer; }
+.chips button:hover { border-color: var(--faint); }
+.chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.result { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem; align-items: center; margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.result .big { font-size: 3.2rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.result .big small { font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.dots { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; max-width: 360px; }
+.dot { aspect-ratio: 1; border-radius: 50%; background: var(--soft); transition: background .3s; }
+.dot.les { background: var(--hi); } .dot.enf { background: var(--mid); }
+.key { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+.key i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; vertical-align: 0.05rem; }
+.note { margin: 1rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.note b { color: var(--fg); }
 
-.wave { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 1.6rem; align-items: center; }
-.wave .score { display: grid; gap: 0.2rem; }
-.wave .score .n { font: 800 clamp(4rem, 12vw, 6.5rem)/0.9 var(--display); font-style: italic; color: var(--hot); font-variant-numeric: tabular-nums; }
-.wave .score .t { font-weight: 600; }
-.wave .score .note { font-size: 0.9rem; color: var(--muted); }
-.grid100 { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 5px; }
-.ath { aspect-ratio: 1; border-radius: 50% 50% 45% 45%; background: var(--gray-soft); border: 1.5px solid var(--line); transition: background .3s, border-color .3s; }
-.ath.les { background: var(--hot); border-color: var(--hot); }
-.ath.enf { background: var(--warm); border-color: var(--warm); }
-.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.88rem; color: var(--muted); margin-top: 0.6rem; }
-.legend i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; vertical-align: -0.08rem; margin-right: 0.35rem; }
-.callout { border-left: 5px solid var(--hot); background: var(--surface); padding: 0.8rem 1rem; border-radius: 0 10px 10px 0; font-weight: 500; margin: 0; }
+/* Corte */
+.cut { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+.cut .stat:first-child { padding-left: 0; }
+input[type=range] { width: 100%; accent-color: var(--accent); margin: 1rem 0 0.2rem; }
+.scale { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--faint); font-variant-numeric: tabular-nums; }
 
-/* Cronómetro de corte */
-.clock { background: var(--night); color: #fff; border-radius: 14px; padding: 1.3rem 1.4rem; display: grid; gap: 1rem; }
-.clock .readouts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.clock .lbl { font: 600 0.75rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: #9fb1c7; }
-.clock .digits { font: 700 clamp(2.4rem, 7vw, 3.6rem)/1 var(--mono); color: var(--volt); font-variant-numeric: tabular-nums; }
-.clock .digits.p { color: #fff; }
-input[type=range] { width: 100%; accent-color: var(--volt); height: 28px; }
-.clock .scale { display: flex; justify-content: space-between; font: 500 0.75rem var(--mono); color: #9fb1c7; }
-
-.splits { display: grid; gap: 0.6rem; }
-.split { display: grid; grid-template-columns: 2.2rem 6rem minmax(0, 1fr) 4.6rem; gap: 0.7rem; align-items: center; }
-.split .ic { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; color: #fff; }
-.split .ic svg { width: 20px; height: 20px; }
-.split .nm { font: 700 1.05rem var(--display); text-transform: uppercase; letter-spacing: 0.03em; }
-.split .lane { position: relative; height: 26px; border-radius: 13px; background: var(--gray-soft); }
-.split .rng { position: absolute; top: 4px; bottom: 4px; border-radius: 9px; opacity: 0.9; }
-.split .med { position: absolute; top: -2px; bottom: -2px; width: 4px; border-radius: 2px; background: var(--fg); }
-.split .real { position: absolute; top: 50%; width: 14px; height: 14px; background: var(--volt); border: 2.5px solid var(--night); transform: translate(-50%, -50%) rotate(45deg); }
-.split .tv { font: 700 0.95rem var(--mono); text-align: right; }
-.note-sm { font-size: 0.86rem; color: var(--muted); margin: 0; }
+/* Parciales */
+.splits { margin-top: 1rem; }
+.sp-head, .sp { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 4.2rem; gap: 0.9rem; align-items: center; }
+.sp-head { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding-bottom: 0.4rem; }
+.sp { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.sp .n { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+.sp .n svg { width: 16px; height: 16px; color: var(--muted); flex: none; }
+.sp .bar { position: relative; height: 10px; }
+.sp .rng { position: absolute; top: 0; bottom: 0; border-radius: 5px; opacity: 0.85; }
+.sp .med { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); }
+.sp .real { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--card); border: 2px solid var(--fg); transform: translate(-50%, -50%); }
+.sp .t { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.foot { font-size: 0.8rem; color: var(--muted); margin: 0.7rem 0 0; }
 
 /* Matriz */
-.matrix { display: grid; grid-template-columns: 5.6rem repeat(5, minmax(0, 1fr)); gap: 4px; max-width: 760px; font-size: 0.82rem; }
-.matrix .cell { min-height: 62px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-content: center; justify-content: center; padding: 4px; }
-.matrix .v { background: var(--cool-soft); } .matrix .a { background: var(--warm-soft); } .matrix .r { background: var(--hot-soft); }
-.matrix .yl, .matrix .xl { color: var(--muted); display: flex; align-items: center; font: 600 0.78rem var(--body); line-height: 1.15; }
-.matrix .xl { justify-content: center; text-align: center; padding-top: 0.25rem; }
-.chip { color: #fff; font: 700 0.78rem var(--display); letter-spacing: 0.04em; text-transform: uppercase; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; background: var(--night); }
-@media (prefers-color-scheme: dark) { .chip { background: #fff; color: var(--night); } }
+.matrix { display: grid; grid-template-columns: 4.8rem repeat(5, minmax(0, 1fr)); gap: 3px; margin-top: 1rem; font-size: 0.78rem; }
+.matrix .c { min-height: 46px; border-radius: 4px; display: flex; flex-wrap: wrap; gap: 3px; align-content: center; justify-content: center; padding: 3px; }
+.matrix .v { background: var(--lo-soft); } .matrix .a { background: var(--mid-soft); } .matrix .r { background: var(--hi-soft); }
+.matrix .yl, .matrix .xl { color: var(--muted); display: flex; align-items: center; line-height: 1.15; }
+.matrix .xl { justify-content: center; text-align: center; padding-top: 0.2rem; }
+.tag { background: var(--fg); color: var(--card); font-size: 0.7rem; font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 999px; white-space: nowrap; }
 .corto { display: none; }
 
-/* Comparación */
-.vs { display: grid; gap: 0.7rem; }
-.vs-row { display: grid; grid-template-columns: 1fr 1.25fr; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-.vs-row > div { padding: 0.85rem 1rem; }
-.vs-row .org { background: var(--gray-soft); }
-.vs-row .tag { font: 700 0.7rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.2rem; }
-.vs-row .dat .tag { color: var(--run); }
-.vs-row h3 { font-size: 1.2rem; margin-bottom: 0.25rem; }
-.vs-row p { margin: 0; font-size: 0.95rem; }
+/* Consultora frente a datos */
+.vs { margin-top: 0.8rem; }
+.vs-i { display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.2fr); gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line); font-size: 0.92rem; }
+.vs-i .h { font-weight: 600; }
+.vs-i .o { color: var(--muted); }
+.vs-i .l { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); margin-bottom: 0.15rem; }
 
-/* Meta */
-.finish { height: 28px; background-color: #fff; background-image:
-  linear-gradient(45deg, #111 25%, transparent 25%), linear-gradient(-45deg, #111 25%, transparent 25%),
-  linear-gradient(45deg, transparent 75%, #111 75%), linear-gradient(-45deg, transparent 75%, #111 75%);
-  background-size: 28px 28px; background-position: 0 0, 0 14px, 14px -14px, -14px 0; }
-footer { background: var(--night); color: #c7d4e4; font-size: 0.9rem; }
-footer .wrap { padding-block: 2.2rem 2.8rem; display: grid; gap: 1rem; }
-footer .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-footer .links a { font: 700 0.95rem var(--display); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 0.55rem 1rem; border-radius: 999px; background: var(--volt); color: var(--night); }
-footer .links a.ghost { background: transparent; color: #fff; border: 2px solid #2c4a72; }
-footer ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
-footer p { margin: 0; }
+footer { max-width: 760px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) 3rem; color: var(--muted); font-size: 0.84rem; display: grid; gap: 0.8rem; }
+footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+footer .links a { text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 0.5rem 0.95rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+footer .links a.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+footer p { margin: 0; } footer ul { margin: 0.25rem 0 0; padding-left: 1.1rem; }
 
-@media (max-width: 720px) {
-  body { font-size: 16px; }
-  .bibs { grid-template-columns: 1fr; }
-  .bib, .bib:nth-child(2), .bib:nth-child(3) { transform: none; }
-  .strip .leg span { display: none; }
-  .row { grid-template-columns: 2.2rem minmax(0, 1fr) auto; }
-  .row .pillcell { grid-column: 2 / 4; justify-self: start; }
-  .prob { font-size: 1rem; white-space: normal; max-width: 5.5rem; line-height: 1.15; }
-  .row.head .pillcell { display: none; }
-  .pill { justify-self: start; }
-  .wave { grid-template-columns: 1fr; }
-  .clock .readouts { grid-template-columns: 1fr; }
-  .split { grid-template-columns: 2rem 4.6rem minmax(0, 1fr) 3.8rem; gap: 0.5rem; }
-  .matrix { grid-template-columns: 4rem repeat(5, minmax(0, 1fr)); }
-  .chip { font-size: 0.68rem; padding: 0.1rem 0.35rem; }
+@media (max-width: 640px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats .stat:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .result { grid-template-columns: 1fr; gap: 0.8rem; }
+  .sp-head, .sp { grid-template-columns: 5.2rem minmax(0, 1fr) 3.8rem; gap: 0.6rem; }
+  .matrix { grid-template-columns: 3.6rem repeat(5, minmax(0, 1fr)); }
+  .tag { font-size: 0.62rem; padding: 0.08rem 0.3rem; }
   .largo { display: none; } .corto { display: inline; }
-  .vs-row { grid-template-columns: 1fr; }
+  .vs-i { grid-template-columns: 1fr; gap: 0.25rem; }
+  .brand .txt { display: none; }
 }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="kicker"><span class="dot" aria-hidden="true"></span><span>Día de carrera</span><span>·</span><span>Gestión de riesgos con datos reales</span></div>
-    <h1>¿Cómo terminar un triatlón <em>sin morir en el intento?</em></h1>
-    <p class="lede">Una consultora de riesgos analizó qué puede impedir terminar un triatlón, pero no dijo <strong>qué tan probable</strong> es cada riesgo. Aquí lo medimos con un año de entrenamientos de un triatleta en su reloj Garmin y los resultados de 8 competencias.</p>
-    <div class="toggle" role="group" aria-label="Distancia de la carrera">
-      <button data-dist="sprint" aria-pressed="true">Sprint<small>750 m · 20 km · 5 km</small></button>
-      <button data-dist="olimpico" aria-pressed="false">Olímpico<small>1,5 km · 40 km · 10 km</small></button>
-    </div>
-    <div class="bibs">
-      <div class="bib b1"><div class="top">Tiempo esperado</div><div class="big" id="k-tiempo">—</div><div class="sub" id="k-tiempo-sub">si la carrera fuera mañana</div></div>
-      <div class="bib b2"><div class="top">Llega y termina</div><div class="big" id="k-terminar">—</div><div class="sub">como mínimo, contando lesión, enfermedad, natación y tiempo</div></div>
-      <div class="bib b3"><div class="top">Riesgo n.º 1</div><div class="big">Lesión</div><div class="sub">no el ahogamiento, que era el que más se temía</div></div>
-    </div>
-    <div class="course">
-      <span class="label">El recorrido, en tiempo esperado</span>
-      <div class="strip" id="strip" role="img" aria-label="Tiempo esperado por segmento"></div>
-    </div>
+<div class="topbar"><div class="in">
+  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-9 4 6 3-4 4 7"/></svg></span><span class="txt">Riesgo de no terminar</span></div>
+  <div class="seg" role="group" aria-label="Distancia de la carrera">
+    <button data-dist="sprint" aria-pressed="true">Sprint</button>
+    <button data-dist="olimpico" aria-pressed="false">Olímpico</button>
   </div>
-</header>
+</div></div>
 
-<main class="wrap">
-  <section class="leg-section" aria-labelledby="t1">
-    <div class="cp"><span class="flag">Checkpoint 1</span><span class="km">Los seis riesgos</span></div>
-    <h2 id="t1">El tablero de riesgos</h2>
-    <p>Los seis riesgos que identificó la consultora, ordenados como una tabla de resultados: <strong>de mayor a menor probabilidad</strong>. El color es el nivel de riesgo (probabilidad × consecuencia, como en la norma GTC 45).</p>
-    <div class="board" id="board"></div>
+<main class="feed">
+  <article class="card">
+    <div class="athlete">
+      <span class="avatar" aria-hidden="true">SH</span>
+      <div><div class="who">Santiago Hurtado</div><div class="meta" id="meta">Datos al —</div></div>
+    </div>
+    <h1 class="title" id="titulo">¿Cómo terminar un triatlón sin morir en el intento?</h1>
+    <p class="desc">Una consultora de riesgos analizó qué puede impedir terminar un triatlón, pero no dijo qué tan probable es cada riesgo. Aquí se mide con un año de entrenamientos registrados en un reloj Garmin y 8 competencias.</p>
+    <div class="stats">
+      <div class="stat"><span class="label">Tiempo esperado</span><span class="v" id="k-tiempo">—</span><span class="d" id="k-tiempo-sub">si fuera mañana</span></div>
+      <div class="stat"><span class="label">Llega y termina</span><span class="v" id="k-terminar">—</span><span class="d">como mínimo</span></div>
+      <div class="stat"><span class="label">Riesgo principal</span><span class="v acc">Lesión</span><span class="d">no el ahogamiento</span></div>
+    </div>
+    <div class="legs" id="legs" role="img" aria-label="Tiempo esperado por disciplina"></div>
+    <div class="legs-key" id="legs-key"></div>
+  </article>
+
+  <section class="card" aria-labelledby="t1">
+    <h2 id="t1">Los seis riesgos</h2>
+    <p class="sub">De mayor a menor probabilidad. El color es el nivel de riesgo: probabilidad × consecuencia, como en la norma GTC 45.</p>
+    <div class="list" id="board"></div>
   </section>
 
-  <section class="leg-section" aria-labelledby="t2">
-    <div class="cp"><span class="flag">Checkpoint 2</span><span class="km">Prueba los controles</span></div>
-    <h2 id="t2">Una ola de 100 triatletas</h2>
-    <p>Imagina 100 triatletas con la misma preparación. Cambia las opciones y mira cuántos <strong>no llegarían a la salida o no terminarían</strong>. Es una cota superior: supone que toda lesión o enfermedad impide competir.</p>
-    <div class="card controls">
+  <section class="card" aria-labelledby="t2">
+    <h2 id="t2">Prueba los controles</h2>
+    <p class="sub">Imagina 100 triatletas con la misma preparación y mira cuántos no llegarían a la salida o no terminarían. Es una cota superior: supone que toda lesión o enfermedad impide competir.</p>
+    <div class="ctrls">
       <div class="ctrl">
         <span class="q">¿Se planificó la carga de entrenamiento?</span>
-        <div class="seg-btns" role="group" aria-label="Planificar la carga">
+        <div class="chips" role="group" aria-label="Planificar la carga">
           <button data-carga="no" aria-pressed="true">No, como ocurrió</button>
           <button data-carga="si" aria-pressed="false">Sí, sin semanas de sobrecarga</button>
         </div>
-        <p class="help">Sobrecarga es cuando la última semana pesa mucho más que el último mes y medio (índice ACWR por encima de 1,5). En la preparación real hubo <strong id="dias-acwr">—</strong> días así.</p>
+        <p class="help">Sobrecarga: la última semana pesa mucho más que el último mes y medio (ACWR por encima de 1,5). En la preparación real hubo <span id="dias-acwr">—</span> días así.</p>
       </div>
       <div class="ctrl">
-        <span class="q">¿Qué estudio de lesiones usar?</span>
-        <div class="seg-btns" role="group" aria-label="Tasa de lesión">
+        <span class="q">Estudio de lesiones de referencia</span>
+        <div class="chips" role="group" aria-label="Tasa de lesión">
           <button data-tasa="alta" aria-pressed="true">4,6 por 1000 h · temporada</button>
           <button data-tasa="baja" aria-pressed="false">2,39 por 1000 h</button>
         </div>
       </div>
       <div class="ctrl">
-        <span class="q">¿Qué tan probable es enfermarse la última semana?</span>
-        <div class="seg-btns" role="group" aria-label="Riesgo de enfermedad">
-          <button data-enf="baja" aria-pressed="false">Poco</button>
-          <button data-enf="central" aria-pressed="true">Lo típico</button>
-          <button data-enf="alta" aria-pressed="false">Mucho</button>
+        <span class="q">Riesgo de enfermarse la última semana</span>
+        <div class="chips" role="group" aria-label="Riesgo de enfermedad">
+          <button data-enf="baja" aria-pressed="false">Bajo</button>
+          <button data-enf="central" aria-pressed="true">Típico</button>
+          <button data-enf="alta" aria-pressed="false">Alto</button>
         </div>
       </div>
     </div>
-    <div class="wave">
-      <div class="score">
-        <span class="n mono" id="k-cota">—</span>
-        <span class="t">de cada 100 no llegarían a la salida o no terminarían</span>
-        <span class="note">El resto llega y cruza la meta.</span>
-      </div>
+    <div class="result">
+      <div><span class="label">No terminarían</span><div class="big" id="k-cota">—</div></div>
       <div>
-        <div class="grid100" id="dots" role="img" aria-label="Cien triatletas"></div>
-        <div class="legend"><span><i style="background:var(--hot)"></i>lesión</span><span><i style="background:var(--warm)"></i>enfermedad</span><span><i style="background:var(--gray-soft);border:1.5px solid var(--line)"></i>llega y termina</span></div>
+        <div class="dots" id="dots" role="img" aria-label="Cien triatletas"></div>
+        <div class="key"><span><i style="background:var(--hi)"></i>lesión</span><span><i style="background:var(--mid)"></i>enfermedad</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>llega y termina</span></div>
       </div>
     </div>
-    <p class="callout" id="nota-control" aria-live="polite"></p>
+    <p class="note" id="nota-control" aria-live="polite"></p>
   </section>
 
-  <section class="leg-section" aria-labelledby="t3">
-    <div class="cp"><span class="flag">Checkpoint 3</span><span class="km">El reloj</span></div>
-    <h2 id="t3">¿Llega antes del corte?</h2>
-    <p>Cada carrera pone un tiempo máximo. Mueve el corte y mira la probabilidad de pasarlo, calculada con <strong>10 000 carreras simuladas</strong> a partir de los entrenamientos.</p>
-    <div class="clock">
-      <div class="readouts">
-        <div><div class="lbl">Tiempo de corte</div><div class="digits" id="corte-val">—</div></div>
-        <div><div class="lbl">Probabilidad de pasarse</div><div class="digits p" id="p-corte" aria-live="polite">—</div></div>
-      </div>
-      <label class="lbl" for="corte">Mueve el corte</label>
-      <input type="range" id="corte" step="1">
-      <div class="scale"><span id="esc-min">—</span><span id="esc-max">—</span></div>
+  <section class="card" aria-labelledby="t3">
+    <h2 id="t3">Tiempo de corte</h2>
+    <p class="sub">Cada carrera pone un tiempo máximo. Mueve el corte: la probabilidad sale de 10 000 carreras simuladas a partir de los entrenamientos.</p>
+    <div class="cut stats" style="border-top:0;margin-top:0.6rem">
+      <div class="stat"><span class="label">Corte</span><span class="v" id="corte-val">—</span></div>
+      <div class="stat"><span class="label">Probabilidad de pasarse</span><span class="v" id="p-corte" aria-live="polite">—</span></div>
     </div>
-    <h3 style="font-size:1.5rem;font-style:italic;margin-top:0.6rem">Parciales si la carrera fuera mañana</h3>
-    <div class="splits" id="splits"></div>
-    <div class="legend">
-      <span><i style="border-radius:3px;background:var(--trans)"></i>rango probable (8 de cada 10 carreras)</span>
-      <span>▮ más probable</span><span>◆ <span id="real-nombre">carrera real</span></span>
-    </div>
-    <p class="note-sm">Cada fila tiene su propia escala de tiempo. Pasa el cursor por una barra para ver el rango exacto.</p>
+    <label class="label" for="corte" style="position:absolute;left:-9999px">Tiempo de corte</label>
+    <input type="range" id="corte" step="1">
+    <div class="scale"><span id="esc-min">—</span><span id="esc-max">—</span></div>
   </section>
 
-  <section class="leg-section" aria-labelledby="t4">
-    <div class="cp"><span class="flag">Checkpoint 4</span><span class="km">La matriz</span></div>
-    <h2 id="t4">Probabilidad × consecuencia</h2>
-    <p>Así queda el árbol de la consultora en una matriz de riesgos. Se mueve con los controles de arriba.</p>
+  <section class="card" aria-labelledby="t4">
+    <h2 id="t4">Parciales si la carrera fuera mañana</h2>
+    <p class="sub">Barra: rango probable (8 de cada 10 carreras). Línea: lo más probable. Círculo: <span id="real-nombre">la carrera real</span>. Cada fila tiene su propia escala.</p>
+    <div class="splits">
+      <div class="sp-head"><span>Segmento</span><span>Rango</span><span style="text-align:right">Tiempo</span></div>
+      <div id="splits"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t5">
+    <h2 id="t5">Matriz de riesgos</h2>
+    <p class="sub">Probabilidad (vertical) × consecuencia (horizontal). Se mueve con los controles.</p>
     <div class="matrix" id="matriz" role="img" aria-label="Matriz de riesgos de cinco por cinco"></div>
-    <p class="note-sm corto">Probabilidad hacia arriba, consecuencia hacia la derecha. Les.: lesión · Enf.: enfermedad · Nat.: natación · Tie.: tiempo.</p>
-    <div class="legend"><span><i style="background:var(--cool-soft);border-radius:3px"></i>bajo (1–4)</span><span><i style="background:var(--warm-soft);border-radius:3px"></i>medio (5–9)</span><span><i style="background:var(--hot-soft);border-radius:3px"></i>alto (10–25)</span></div>
+    <div class="key" style="margin-top:0.7rem"><span><i style="background:var(--lo-soft);border-radius:2px"></i>bajo</span><span><i style="background:var(--mid-soft);border-radius:2px"></i>medio</span><span><i style="background:var(--hi-soft);border-radius:2px"></i>alto</span><span class="corto">Les.: lesión · Enf.: enfermedad · Nat.: natación · Tie.: tiempo</span></div>
   </section>
 
-  <section class="leg-section" aria-labelledby="t5" style="border-bottom:0">
-    <div class="cp"><span class="flag">Meta</span><span class="km">Lo que cambió</span></div>
-    <h2 id="t5">La consultora frente a los datos</h2>
+  <section class="card" aria-labelledby="t6">
+    <h2 id="t6">La consultora frente a los datos</h2>
     <div class="vs" id="vs"></div>
   </section>
 </main>
 
-<div class="finish" aria-hidden="true"></div>
 <footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="./intro.html">Ver el análisis completo</a>
-      <a class="ghost" href="https://github.com/SHurtado26/riesgo-tri">Código en GitHub</a>
-    </div>
-    <p>Datos de entrenamiento al <span id="fecha-datos">—</span>. Proyecto de Santiago Hurtado Jiménez, Ciencia de Datos, Universidad del Norte. Inspirado en la presentación "¿Cómo terminar un triatlón sin morir en el intento?" de Organiza OEC S.A.S.; no fue encargado por la empresa ni usa sus datos.</p>
-    <div>
-      <strong>Fuentes de las tasas</strong>
-      <ul>
-        <li>Lesiones: Burns, Keenan y Redmond (2003), J Orthop Sports Phys Ther; Minghelli et al. (2020), Rev Assoc Med Bras.</li>
-        <li>Enfermedad: Guevara et al. (2024), revisión sistemática, J Sport Health Sci.</li>
-        <li>Incidentes graves: Harris et al. (2017), Annals of Internal Medicine.</li>
-        <li>Sobrecarga (ACWR): Hulin et al. (2016), Br J Sports Med. Riesgo relativo de 2 en días de sobrecarga: supuesto conservador.</li>
-      </ul>
-    </div>
+  <div class="links">
+    <a class="pri" href="./intro.html">Ver el análisis completo</a>
+    <a href="https://github.com/SHurtado26/riesgo-tri">Código en GitHub</a>
+  </div>
+  <p>Proyecto de Santiago Hurtado Jiménez, Ciencia de Datos, Universidad del Norte. Inspirado en la presentación "¿Cómo terminar un triatlón sin morir en el intento?" de Organiza OEC S.A.S.; no fue encargado por la empresa ni usa sus datos.</p>
+  <div>Fuentes de las tasas:
+    <ul>
+      <li>Lesiones: Burns, Keenan y Redmond (2003), J Orthop Sports Phys Ther; Minghelli et al. (2020), Rev Assoc Med Bras.</li>
+      <li>Enfermedad: Guevara et al. (2024), revisión sistemática, J Sport Health Sci.</li>
+      <li>Incidentes graves: Harris et al. (2017), Annals of Internal Medicine.</li>
+      <li>Sobrecarga (ACWR): Hulin et al. (2016), Br J Sports Med. Riesgo relativo de 2 en días de sobrecarga: supuesto conservador.</li>
+    </ul>
   </div>
 </footer>
 
 <script>
 const D = /*__DATOS__*/null;
 const ICON = {
-  natacion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16.5" cy="6.5" r="2"/><path d="M4 12l4-3 3 2.5 3-3.5 4 3"/><path d="M2 17c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/></svg>',
-  ciclismo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5l4-7h5l4 7M9.5 9.5l3 7h-7M14.5 9.5l-1-3h-2"/></svg>',
-  carrera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v4M7 12l3-4 4 1 2 3 3 1M11 15l1.5-6"/></svg>',
-  t: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/></svg>',
+  natacion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16.5" cy="6.5" r="2"/><path d="M4 12l4-3 3 2.5 3-3.5 4 3"/><path d="M2 17c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/></svg>',
+  ciclismo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5l4-7h5l4 7M9.5 9.5l3 7h-7M14.5 9.5l-1-3h-2"/></svg>',
+  carrera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v4M7 12l3-4 4 1 2 3 3 1M11 15l1.5-6"/></svg>',
+  t: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/></svg>',
 };
 const CONSEC = { lesion: 3, enfermedad: 3, natacion: 5, tiempo: 4 };
 const NOMBRE_C = ["Insignificante", "Menor", "Moderada", "Mayor", "Catastrófica"];
@@ -357,6 +293,7 @@ const CORTES_P = [0.001, 0.01, 0.05, 0.20];
 const CORTE_DEF = { sprint: 90, olimpico: 180 };
 const SEGN = { natacion: "Natación", t1: "T1", ciclismo: "Bici", t2: "T2", carrera: "Carrera" };
 const SEGC = { natacion: "var(--swim)", t1: "var(--trans)", ciclismo: "var(--bike)", t2: "var(--trans)", carrera: "var(--run)" };
+const DISTN = { sprint: "Triatlón sprint · 750 m, 20 km, 5 km", olimpico: "Triatlón olímpico · 1,5 km, 40 km, 10 km" };
 const st = { dist: "sprint", carga: "no", tasa: "alta", enf: "central", corte: CORTE_DEF.sprint };
 
 const $ = (s) => document.querySelector(s);
@@ -372,7 +309,7 @@ const hms = (s) => {
   return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`;
 };
 const dos = (largo, corto) => `<span class="largo">${largo}</span><span class="corto">${corto}</span>`;
-const iconDe = (s) => ICON[s] || ICON.t;
+const fechaLarga = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
 
 function pTiempo(dist, corteMin) {
   const t = D.distancias[dist].totales, c = corteMin * 60;
@@ -388,62 +325,61 @@ function probs() {
 function render() {
   const d = D.distancias[st.dist], p = probs();
   const cota = 1 - (1 - p.lesion) * (1 - p.enfermedad) * (1 - p.natacion) * (1 - p.tiempo);
+  $("#meta").textContent = `${DISTN[st.dist]} · datos al ${fechaLarga(D.fecha_datos)}`;
   $("#k-tiempo").textContent = hms(d.segmentos.total[1]);
-  $("#k-tiempo-sub").textContent = `si la carrera fuera mañana · rango ${hms(d.segmentos.total[0])} a ${hms(d.segmentos.total[2])}`;
+  $("#k-tiempo-sub").textContent = `si fuera mañana · ${hms(d.segmentos.total[0])} a ${hms(d.segmentos.total[2])}`;
   $("#k-terminar").textContent = `${100 - Math.round(cota * 100)} %`;
   $("#dias-acwr").textContent = d.lesion.dias_acwr_alto;
-  $("#fecha-datos").textContent = D.fecha_datos;
 
-  // Recorrido proporcional
-  $("#strip").innerHTML = Object.keys(SEGN).map((s) => {
-    const med = d.segmentos[s][1], esT = s.startsWith("t");
-    return `<div class="leg ${esT ? "t" : ""}" style="flex-grow:${Math.max(med, esT ? 140 : 0)};background:${esT ? "" : SEGC[s]}" title="${SEGN[s]}: ${hms(med)}">
-      ${esT ? `<span>${SEGN[s]}</span>` : `${iconDe(s)}<b>${SEGN[s]}</b><span>${hms(med)}</span>`}</div>`;
-  }).join("");
+  // Barra del recorrido
+  $("#legs").innerHTML = Object.keys(SEGN).map((s) =>
+    `<div style="flex-grow:${Math.max(d.segmentos[s][1], s.startsWith("t") ? 60 : 0)};background:${SEGC[s]}" title="${SEGN[s]} ${hms(d.segmentos[s][1])}"></div>`).join("");
+  $("#legs-key").innerHTML = ["natacion", "ciclismo", "carrera"].map((s) =>
+    `<span style="color:${SEGC[s]}">${ICON[s]}<span style="color:var(--muted)">${SEGN[s]}</span> <b>${hms(d.segmentos[s][1])}</b></span>`).join("") +
+    `<span>Transiciones <b>${hms(d.segmentos.t1[1] + d.segmentos.t2[1])}</b></span>`;
 
-  // Tablero de riesgos
+  // Riesgos
   const ramas = [
     { k: "lesion", n: "Lesión en los entrenamientos", det: `6 semanas antes de la carrera · ${d.lesion.horas.toLocaleString("es-CO")} h de bici y carrera` },
     { k: "enfermedad", n: "Enfermarse antes de la carrera", det: "última semana · la FC en reposo avisa" },
-    { k: "tiempo", n: "Descalificación por tiempo", det: `corte de ${hms(st.corte * 60)} · 10 000 carreras simuladas` },
+    { k: "tiempo", n: "Descalificación por tiempo", det: `corte de ${hms(st.corte * 60)}` },
     { k: "natacion", n: "Ahogamiento o paro en la natación", det: "el miedo principal de la presentación" },
     { k: null, n: "Falta de un elemento esencial", det: "sin datos para medirlo" },
     { k: null, n: "Llegar tarde", det: "sin datos para medirlo" },
   ].sort((a, b) => (b.k ? p[b.k] : -1) - (a.k ? p[a.k] : -1));
   const etq = { Rojo: "Alto", Amarillo: "Medio", Verde: "Bajo", Gris: "Sin dato" };
-  $("#board").innerHTML = `<div class="row head"><span>Pos.</span><span>Riesgo</span><span style="text-align:right">Probabilidad</span><span class="pillcell" style="text-align:right">Nivel</span></div>` +
-    ramas.map((r, i) => {
-      const sem = r.k ? semaforo(nivelP(p[r.k]) * CONSEC[r.k]) : "Gris";
-      return `<div class="row ${i === 0 ? "top1" : ""}"><span class="pos">${r.k ? i + 1 : "—"}</span>
-        <span class="risk-name">${r.n}<small>${r.det}</small></span>
-        <span class="prob">${r.k ? pct(p[r.k]) : "—"}</span>
-        <span class="pillcell"><span class="pill ${sem}">${etq[sem]}</span></span></div>`;
-    }).join("");
+  $("#board").innerHTML = ramas.map((r, i) => {
+    const sem = r.k ? semaforo(nivelP(p[r.k]) * CONSEC[r.k]) : "Gris";
+    return `<div class="item"><span class="rk">${r.k ? i + 1 : "–"}</span><span class="nm">${r.n}<small>${r.det}</small></span>
+      <span class="rt"><span class="p">${r.k ? pct(p[r.k]) : "—"}</span><span class="badge ${sem}">${etq[sem]}</span></span></div>`;
+  }).join("");
 
-  // Ola de 100
+  // 100 triatletas
   const nLes = Math.round(p.lesion * 100), nEnf = Math.round((1 - p.lesion) * p.enfermedad * 100);
-  $("#dots").innerHTML = Array.from({ length: 100 }, (_, i) => `<span class="ath ${i < nLes ? "les" : i < nLes + nEnf ? "enf" : ""}"></span>`).join("");
-  $("#k-cota").textContent = `${Math.round(cota * 100)}`;
+  $("#dots").innerHTML = Array.from({ length: 100 }, (_, i) => `<span class="dot ${i < nLes ? "les" : i < nLes + nEnf ? "enf" : ""}"></span>`).join("");
+  $("#k-cota").innerHTML = `${Math.round(cota * 100)}<small> de 100</small>`;
   const base = d.lesion[st.tasa].sin_control, ctrl = d.lesion[st.tasa].con_control;
-  $("#nota-control").textContent = st.carga === "si"
-    ? `Planificar la carga baja la probabilidad de lesión de ${pct(base)} a ${pct(ctrl)} (−${Math.round((1 - ctrl / base) * 100)} %). Ayuda, pero la lesión sigue siendo el riesgo más alto.`
-    : `Sin planificar la carga, la lesión es el riesgo más alto: ${pct(base)}. Prueba "Sí, sin semanas de sobrecarga".`;
+  $("#nota-control").innerHTML = st.carga === "si"
+    ? `Planificar la carga baja la probabilidad de lesión de <b>${pct(base)}</b> a <b>${pct(ctrl)}</b> (−${Math.round((1 - ctrl / base) * 100)} %). Ayuda, pero la lesión sigue siendo el riesgo más alto.`
+    : `Sin planificar la carga, la lesión es el riesgo más alto: <b>${pct(base)}</b>.`;
 
-  // Reloj
+  // Corte
   const rng = $("#corte"), lo = st.dist === "sprint" ? 70 : 140, hi = st.dist === "sprint" ? 110 : 210;
   rng.min = lo; rng.max = hi; rng.value = st.corte;
   $("#esc-min").textContent = hms(lo * 60); $("#esc-max").textContent = hms(hi * 60);
   $("#corte-val").textContent = hms(st.corte * 60);
   $("#p-corte").textContent = pct(p.tiempo);
+
+  // Parciales
   $("#real-nombre").textContent = `${d.carrera_real.nombre} (${hms(d.carrera_real.total)})`;
   $("#splits").innerHTML = Object.keys(SEGN).map((s) => {
     const [lo_, me, hi_] = d.segmentos[s], real = d.carrera_real[s];
     const a = Math.min(lo_, real) * 0.85, b = Math.max(hi_, real) * 1.1, x = (v) => ((v - a) / (b - a)) * 100;
-    return `<div class="split"><span class="ic" style="background:${SEGC[s]}">${iconDe(s)}</span><span class="nm">${SEGN[s]}</span>
-      <div class="lane" title="Rango ${hms(lo_)} a ${hms(hi_)}; más probable ${hms(me)}; carrera real ${hms(real)}">
+    return `<div class="sp"><span class="n">${ICON[s] || ICON.t}${SEGN[s]}</span>
+      <div class="bar" title="Rango ${hms(lo_)} a ${hms(hi_)}; más probable ${hms(me)}; carrera real ${hms(real)}">
         <div class="rng" style="left:${x(lo_)}%;width:${x(hi_) - x(lo_)}%;background:${SEGC[s]}"></div>
         <div class="med" style="left:${x(me)}%"></div><div class="real" style="left:${x(real)}%"></div></div>
-      <span class="tv">${hms(me)}</span></div>`;
+      <span class="t">${hms(me)}</span></div>`;
   }).join("");
 
   // Matriz
@@ -453,7 +389,7 @@ function render() {
     html += `<div class="yl">${NOMBRE_P[pr - 1]}</div>`;
     for (let c = 1; c <= 5; c++) {
       const n = pr * c, cls = n >= 10 ? "r" : n >= 5 ? "a" : "v";
-      html += `<div class="cell ${cls}">${Object.keys(chips).filter((k) => nivelP(p[k]) === pr && CONSEC[k] === c).map((k) => `<span class="chip">${chips[k]}</span>`).join("")}</div>`;
+      html += `<div class="c ${cls}">${Object.keys(chips).filter((k) => nivelP(p[k]) === pr && CONSEC[k] === c).map((k) => `<span class="tag">${chips[k]}</span>`).join("")}</div>`;
     }
   }
   html += `<div></div>` + NOMBRE_C.map((n, i) => `<div class="xl">${dos(n, CORTO_C[i])}</div>`).join("");
@@ -463,12 +399,12 @@ function render() {
   const filas = [
     ["Miedo al ahogamiento", "Era el riesgo principal.", `${pct(p.natacion)}: el menos probable. Está en la matriz por su consecuencia, no por su frecuencia.`],
     ["Lesiones", "Consultaron expertos; solo hubo una caída.", `${pct(p.lesion)}: el riesgo más alto. Planificar la carga lo baja alrededor de una cuarta parte.`],
-    ["Descalificación por tiempo", "Se hizo el plan de entrenamiento.", `${pct(p.tiempo)} con un corte de ${hms(st.corte * 60)}: prácticamente nula para este atleta.`],
+    ["Descalificación por tiempo", "Se hizo el plan de entrenamiento.", `${pct(p.tiempo)} con un corte de ${hms(st.corte * 60)}: prácticamente nula.`],
     ["Enfermarse antes", "Bioseguridad, vacuna, vitaminas.", `${pct(p.enfermedad)} en la última semana; la FC en reposo sirve de alerta.`],
     ["Equipo y llegar tarde", "Listas, alarmas, revisión del vehículo.", "Sin datos para medirlos: siguen siendo cualitativos."],
   ];
-  $("#vs").innerHTML = filas.map((f) => `<div class="vs-row"><div class="org"><span class="tag">La presentación</span><h3>${f[0]}</h3><p>${f[1]}</p></div>
-    <div class="dat"><span class="tag">Los datos</span><p>${f[2]}</p></div></div>`).join("");
+  $("#vs").innerHTML = filas.map((f) => `<div class="vs-i"><span class="h">${f[0]}</span>
+    <span class="o"><span class="l">La presentación</span>${f[1]}</span><span><span class="l">Los datos</span>${f[2]}</span></div>`).join("");
 }
 
 function grupo(attr, key) {
