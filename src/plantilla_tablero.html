@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Cómo terminar un triatlón? El riesgo, con números</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Tablero no técnico. Mismo lenguaje visual que el resumen del proyecto de gestión de riesgos:
+   amarillo de seguridad, semáforo de riesgo y una columna fácil de leer. */
+:root {
+  --bg: #f6f5f1; --surface: #ffffff; --fg: #1d232b; --muted: #5b6470; --line: #dcdad2;
+  --accent: #9a6b00; --accent-fill: #f2b705; --accent-soft: #fbefc8; --ink-on-accent: #1d232b;
+  --ok: #2f7d4f; --ok-soft: #dcefe3; --warn: #b86e00; --warn-soft: #fbe9c7; --crit: #c0392b; --crit-soft: #f6d5d0;
+  --dot-off: #d9d6cc; --swim: #2a78d6; --bike: #eb6834; --run: #1baf7a;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171b; --surface: #1c2026; --fg: #e8e6df; --muted: #a2a9b3; --line: #313740;
+    --accent: #f2c230; --accent-fill: #f2b705; --accent-soft: #3a3115; --ink-on-accent: #14171b;
+    --ok: #5dbb84; --ok-soft: #1d3326; --warn: #f0a63a; --warn-soft: #3d2e15; --crit: #ef6b5b; --crit-soft: #47231f;
+    --dot-off: #3a4049; --swim: #3987e5; --bike: #d95926; --run: #199e70;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--accent-fill); outline-offset: 2px; }
+.hazard { height: 10px; background: repeating-linear-gradient(-45deg, var(--accent-fill) 0 14px, var(--fg) 14px 28px); }
+.wrap { max-width: 900px; margin: 0 auto; padding-inline: max(18px, env(safe-area-inset-left, 0px)); }
+header.hero { padding-block: 2.6rem 2.2rem; border-bottom: 1px solid var(--line); display: grid; gap: 1rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); }
+h2 { font-size: clamp(1.8rem, 4.2vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch; margin: 0; }
+.lede strong { color: var(--fg); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.btn-row .lbl { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin-right: 0.3rem; }
+button.opt { font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; padding: 0.5rem 1rem;
+  border: 1.5px solid var(--fg); background: var(--surface); color: var(--fg); border-radius: 2px; }
+button.opt:hover { background: var(--accent-soft); }
+button.opt[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--ink-on-accent); }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.kpi { border-top: 4px solid var(--accent-fill); padding-top: 0.6rem; display: grid; gap: 0.15rem; align-content: start; }
+.kpi .big { font-family: var(--font-display); font-size: clamp(2.2rem, 6.5vw, 3.2rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.kpi .sub { color: var(--muted); font-size: 0.92rem; }
+section.chapter { padding-block: 2.8rem; border-bottom: 1px solid var(--line); display: grid; gap: 1.1rem; }
+section.chapter > p { margin: 0; max-width: 64ch; }
+.step-num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-on-accent); background: var(--accent-fill); padding: 0.1rem 0.5rem; border-radius: 2px; justify-self: start; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 1.1rem 1.2rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+/* Ramas del árbol */
+.ramas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.8rem; }
+.rama { display: grid; grid-template-columns: 0.5rem minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); }
+.rama .bar { border-radius: 2px 0 0 2px; transition: background .3s; }
+.rama .body { padding: 0.8rem 1rem; display: grid; gap: 0.35rem; }
+.rama .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 0.6rem; align-items: baseline; }
+.rama .name { font-weight: 600; line-height: 1.25; }
+.rama .p { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rama .org, .rama .dato { font-size: 0.88rem; margin: 0; }
+.rama .org { color: var(--muted); }
+.rama .tag { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.05rem 0.45rem; border-radius: 999px; border: 1.5px solid currentColor; justify-self: start; font-weight: 500; }
+.Rojo .bar { background: var(--crit); } .Amarillo .bar { background: var(--accent-fill); } .Verde .bar { background: var(--ok); } .Gris .bar { background: var(--dot-off); }
+.tag.Rojo { color: var(--crit); } .tag.Amarillo { color: var(--warn); } .tag.Verde { color: var(--ok); } .tag.Gris { color: var(--muted); }
+
+/* Controles y puntos */
+.controls { display: grid; gap: 0.9rem; }
+.ctrl { display: grid; gap: 0.35rem; }
+.ctrl .q { font-weight: 600; }
+.ctrl .help { font-size: 0.88rem; color: var(--muted); margin: 0; }
+.resultado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.4rem; align-items: center; }
+.dots { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; max-width: 420px; }
+.dot { aspect-ratio: 1; border-radius: 50%; background: var(--dot-off); transition: background .3s; }
+.dot.les { background: var(--crit); } .dot.enf { background: var(--warn); } .dot.otro { background: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.88rem; color: var(--muted); }
+.legend i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; vertical-align: -0.08rem; margin-right: 0.35rem; }
+
+/* Tiempo */
+.slider { display: grid; gap: 0.4rem; }
+input[type=range] { width: 100%; accent-color: var(--accent-fill); }
+.seg { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 5.2rem; gap: 0.8rem; align-items: center; font-size: 0.95rem; }
+.seg .lbl { font-weight: 600; }
+.seg .track { position: relative; height: 22px; background: var(--dot-off); border-radius: 2px; }
+.seg .rng { position: absolute; top: 0; bottom: 0; border-radius: 2px; opacity: 0.85; }
+.seg .med { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--fg); }
+.seg .real { position: absolute; top: 50%; width: 12px; height: 12px; background: var(--surface); border: 2.5px solid var(--fg); transform: translate(-50%, -50%) rotate(45deg); }
+.seg .val { text-align: right; font-family: var(--font-mono); font-size: 0.88rem; }
+.segs { display: grid; gap: 0.55rem; }
+
+/* Matriz */
+.matriz { display: grid; grid-template-columns: 6.5rem repeat(5, minmax(0, 1fr)); gap: 3px; max-width: 680px; font-size: 0.82rem; }
+.matriz .cell { min-height: 58px; border-radius: 2px; display: flex; flex-wrap: wrap; gap: 3px; align-content: center; justify-content: center; padding: 3px; }
+.matriz .v { background: var(--ok-soft); } .matriz .a { background: var(--warn-soft); } .matriz .r { background: var(--crit-soft); }
+.matriz .yl, .matriz .xl { color: var(--muted); display: flex; align-items: center; font-size: 0.8rem; line-height: 1.15; }
+.matriz .xl { justify-content: center; text-align: center; padding-top: 0.2rem; }
+.chip { background: var(--fg); color: var(--bg); font-weight: 600; font-size: 0.75rem; padding: 0.1rem 0.45rem; border-radius: 999px; white-space: nowrap; }
+.corto { display: none; }
+.ejes { display: flex; justify-content: space-between; max-width: 680px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+
+table.org { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+table.org th, table.org td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.org th { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+footer { padding-block: 2.4rem 3rem; color: var(--muted); font-size: 0.9rem; display: grid; gap: 0.8rem; }
+footer .links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; font-size: 1rem; }
+footer ul { margin: 0; padding-left: 1.1rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .kpis { grid-template-columns: 1fr; }
+  .resultado { grid-template-columns: 1fr; }
+  .seg { grid-template-columns: 5.2rem minmax(0, 1fr) 4.6rem; gap: 0.5rem; }
+  .matriz { grid-template-columns: 4.6rem repeat(5, minmax(0, 1fr)); font-size: 0.75rem; }
+  .chip { font-size: 0.68rem; padding: 0.05rem 0.35rem; }
+  .largo { display: none; } .corto { display: inline; }
+  table.org .col-org { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Gestión de riesgos aplicada al deporte · datos reales de un triatleta</div>
+  <h1>¿Cómo terminar un triatlón sin morir en el intento? Ahora, con números.</h1>
+  <p class="lede">Una consultora de riesgos analizó qué puede impedir terminar un triatlón y propuso un control para cada riesgo, pero no dijo <strong>qué tan probable</strong> es cada uno. Este tablero le pone números con un año de entrenamientos registrados en un reloj Garmin y los tiempos oficiales de dos carreras.</p>
+  <div class="btn-row" role="group" aria-label="Distancia de la carrera">
+    <span class="lbl">Distancia:</span>
+    <button class="opt" data-dist="sprint" aria-pressed="true">Sprint · 750 m / 20 km / 5 km</button>
+    <button class="opt" data-dist="olimpico" aria-pressed="false">Olímpico · 1,5 km / 40 km / 10 km</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span class="big" id="k-tiempo">—</span><span class="sub" id="k-tiempo-sub">tiempo esperado si la carrera fuera mañana</span></div>
+    <div class="kpi"><span class="big" id="k-terminar">—</span><span class="sub">probabilidad de llegar a la salida y terminar (como mínimo)</span></div>
+    <div class="kpi"><span class="big">Lesión</span><span class="sub">el riesgo más alto, y no el que más se temía</span></div>
+  </div>
+</header>
+
+<section class="chapter" aria-labelledby="t1">
+  <span class="step-num">1</span>
+  <h2 id="t1">Los seis riesgos, rama por rama</h2>
+  <p>La barra de color es el nivel de riesgo: probabilidad × consecuencia, con la lógica de la norma GTC 45. Gris: no hay datos para ponerle número.</p>
+  <div class="ramas" id="ramas"></div>
+</section>
+
+<section class="chapter" aria-labelledby="t2">
+  <span class="step-num">2</span>
+  <h2 id="t2">Prueba los controles</h2>
+  <p>Cambia las opciones y mira cuántos de 100 triatletas en la misma situación no llegarían a la salida o no terminarían. Es una cota superior: supone que toda lesión o enfermedad impide competir.</p>
+  <div class="card controls">
+    <div class="ctrl">
+      <span class="q">¿Se planificó la carga de entrenamiento?</span>
+      <div class="btn-row" role="group" aria-label="Planificar la carga">
+        <button class="opt" data-carga="no" aria-pressed="true">No, como ocurrió</button>
+        <button class="opt" data-carga="si" aria-pressed="false">Sí, sin semanas de sobrecarga</button>
+      </div>
+      <p class="help">"Sobrecarga" es cuando la última semana pesa mucho más que el último mes y medio (índice ACWR por encima de 1,5). En la preparación real hubo <span id="dias-acwr">—</span> días así.</p>
+    </div>
+    <div class="ctrl">
+      <span class="q">¿Qué estudio de lesiones tomar como referencia?</span>
+      <div class="btn-row" role="group" aria-label="Tasa de lesión">
+        <button class="opt" data-tasa="alta" aria-pressed="true">4,6 por 1000 h (temporada de competencia)</button>
+        <button class="opt" data-tasa="baja" aria-pressed="false">2,39 por 1000 h</button>
+      </div>
+    </div>
+    <div class="ctrl">
+      <span class="q">¿Qué tan probable es enfermarse la última semana?</span>
+      <div class="btn-row" role="group" aria-label="Riesgo de enfermedad">
+        <button class="opt" data-enf="baja" aria-pressed="false">Poco</button>
+        <button class="opt" data-enf="central" aria-pressed="true">Lo típico</button>
+        <button class="opt" data-enf="alta" aria-pressed="false">Mucho</button>
+      </div>
+    </div>
+  </div>
+  <div class="resultado">
+    <div class="kpi"><span class="big" id="k-cota">—</span><span class="sub" id="k-cota-sub">de cada 100 no llegarían a la salida o no terminarían</span></div>
+    <div>
+      <div class="dots" id="dots" role="img" aria-label="Cien puntos, uno por triatleta"></div>
+      <div class="legend" style="margin-top:0.6rem">
+        <span><i style="background:var(--crit)"></i>lesión</span><span><i style="background:var(--warn)"></i>enfermedad</span><span><i style="background:var(--dot-off)"></i>llega y termina</span>
+      </div>
+    </div>
+  </div>
+  <p class="small muted" id="nota-control" aria-live="polite"></p>
+</section>
+
+<section class="chapter" aria-labelledby="t3">
+  <span class="step-num">3</span>
+  <h2 id="t3">¿Llega antes del tiempo de corte?</h2>
+  <p>Cada carrera pone un tiempo máximo. Mueve el corte y mira la probabilidad de pasarlo, calculada con 10 000 carreras simuladas a partir de los entrenamientos.</p>
+  <div class="card slider">
+    <label for="corte"><strong>Tiempo de corte: <span id="corte-val">—</span></strong></label>
+    <input type="range" id="corte" step="1">
+    <p style="margin:0" aria-live="polite">Probabilidad de pasarse del corte: <strong id="p-corte">—</strong></p>
+  </div>
+  <h3>Tiempo por segmento si la carrera fuera mañana</h3>
+  <div class="segs" id="segs"></div>
+  <div class="legend">
+    <span><i style="border-radius:2px;background:var(--muted)"></i>rango probable (8 de cada 10 carreras)</span>
+    <span>▮ más probable</span><span>◇ <span id="real-nombre">carrera real</span></span>
+  </div>
+  <p class="small muted" style="margin:0">Cada fila tiene su propia escala de tiempo. Pasa el cursor por una barra para ver el rango exacto.</p>
+</section>
+
+<section class="chapter" aria-labelledby="t4">
+  <span class="step-num">4</span>
+  <h2 id="t4">La matriz de riesgos</h2>
+  <p>Así queda el árbol de la consultora en una matriz de probabilidad × consecuencia. Cambia con los controles de arriba.</p>
+  <div class="matriz" id="matriz" role="img" aria-label="Matriz de riesgos de cinco por cinco"></div>
+  <p class="small muted corto" style="margin:0">Probabilidad hacia arriba, consecuencia hacia la derecha. Les.: lesión · Enf.: enfermedad · Nat.: natación · Tie.: tiempo.</p>
+  <div class="legend"><span><i style="background:var(--ok-soft);border-radius:2px"></i>bajo (1–4)</span><span><i style="background:var(--warn-soft);border-radius:2px"></i>medio (5–9)</span><span><i style="background:var(--crit-soft);border-radius:2px"></i>alto (10–25)</span></div>
+</section>
+
+<section class="chapter" aria-labelledby="t5">
+  <span class="step-num">5</span>
+  <h2 id="t5">Lo que dijo la consultora y lo que dicen los datos</h2>
+  <table class="org">
+    <thead><tr><th>Riesgo</th><th class="col-org">La presentación</th><th>Los datos</th></tr></thead>
+    <tbody id="tabla-org"></tbody>
+  </table>
+</section>
+
+<footer>
+  <div class="links">
+    <a href="./intro.html">Ver el análisis completo</a>
+    <a href="https://github.com/SHurtado26/riesgo-tri">Código en GitHub</a>
+  </div>
+  <p style="margin:0">Datos de entrenamiento al <span id="fecha-datos">—</span>. Proyecto de Santiago Hurtado Jiménez, Ciencia de Datos, Universidad del Norte. Inspirado en la presentación "¿Cómo terminar un triatlón sin morir en el intento?" de Organiza OEC S.A.S.; no fue encargado por la empresa ni usa sus datos.</p>
+  <div>
+    <strong>Fuentes de las tasas</strong>
+    <ul>
+      <li>Lesiones: Burns, Keenan y Redmond (2003), J Orthop Sports Phys Ther; Minghelli et al. (2020), Rev Assoc Med Bras.</li>
+      <li>Enfermedad: Guevara et al. (2024), revisión sistemática, J Sport Health Sci.</li>
+      <li>Incidentes graves: Harris et al. (2017), Annals of Internal Medicine.</li>
+      <li>Sobrecarga (ACWR): Hulin et al. (2016), Br J Sports Med. Riesgo relativo de 2 en días de sobrecarga: supuesto conservador.</li>
+    </ul>
+  </div>
+</footer>
+</div>
+
+<script>
+const D = /*__DATOS__*/null;
+const CONSEC = { lesion: 3, enfermedad: 3, natacion: 5, tiempo: 4 };
+const NOMBRE_C = ["Insignificante", "Menor", "Moderada", "Mayor", "Catastrófica"];
+const NOMBRE_P = ["Muy baja", "Baja", "Media", "Alta", "Muy alta"];
+const CORTES_P = [0.001, 0.01, 0.05, 0.20];
+const CORTE_DEF = { sprint: 90, olimpico: 180 };
+const SEGN = { natacion: "Natación", t1: "T1", ciclismo: "Ciclismo", t2: "T2", carrera: "Carrera" };
+const SEGC = { natacion: "var(--swim)", t1: "var(--muted)", ciclismo: "var(--bike)", t2: "var(--muted)", carrera: "var(--run)" };
+const st = { dist: "sprint", carga: "no", tasa: "alta", enf: "central", corte: CORTE_DEF.sprint };
+
+const $ = (s) => document.querySelector(s);
+const nivelP = (p) => 1 + CORTES_P.filter((c) => p >= c).length;
+const semaforo = (n) => (n >= 10 ? "Rojo" : n >= 5 ? "Amarillo" : "Verde");
+const pct = (p) => {
+  if (p === 0) return "< 0,01 %";
+  if (p < 0.001) return `${(p * 100000).toLocaleString("es-CO", { maximumFractionDigits: 1 })} en 100 000`;
+  return `${(p * 100).toLocaleString("es-CO", { maximumFractionDigits: p < 0.01 ? 2 : 1 })} %`;
+};
+const hms = (s) => {
+  s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`;
+};
+
+function pTiempo(dist, corteMin) {
+  const t = D.distancias[dist].totales, c = corteMin * 60;
+  let n = 0; for (const x of t) if (x > c) n++;
+  return n / t.length;
+}
+
+function probs() {
+  const d = D.distancias[st.dist];
+  return {
+    lesion: d.lesion[st.tasa][st.carga === "si" ? "con_control" : "sin_control"],
+    enfermedad: D.enfermedad[st.enf],
+    natacion: D.natacion,
+    tiempo: pTiempo(st.dist, st.corte),
+  };
+}
+
+function render() {
+  const d = D.distancias[st.dist], p = probs();
+  const cota = 1 - (1 - p.lesion) * (1 - p.enfermedad) * (1 - p.natacion) * (1 - p.tiempo);
+  $("#k-tiempo").textContent = hms(d.segmentos.total[1]);
+  $("#k-tiempo-sub").textContent = `tiempo esperado si la carrera fuera mañana (rango ${hms(d.segmentos.total[0])} a ${hms(d.segmentos.total[2])})`;
+  $("#k-terminar").textContent = `${100 - Math.round(cota * 100)} %`;
+  $("#dias-acwr").textContent = d.lesion.dias_acwr_alto;
+  $("#fecha-datos").textContent = D.fecha_datos;
+
+  // 1. Ramas
+  const ramas = [
+    { k: "lesion", n: "Lesión en los entrenamientos", org: "Consultaron expertos para el plan; solo hubo una caída.",
+      dato: `En las 6 semanas antes de la carrera (${d.lesion.horas.toLocaleString("es-CO")} h de bici y carrera).` },
+    { k: "enfermedad", n: "Enfermarse antes de la carrera", org: "Bioseguridad, vacuna y vitaminas.",
+      dato: "En la última semana. La FC en reposo avisa si algo va mal." },
+    { k: "natacion", n: "Miedo: ahogamiento en la natación", org: "El riesgo principal: neopreno, boya y práctica en aguas abiertas.",
+      dato: "Muerte o paro cardíaco en la natación, por participante." },
+    { k: "tiempo", n: "Descalificación por tiempo", org: "Se hizo el plan de entrenamiento.",
+      dato: `Con un corte de ${hms(st.corte * 60)} y el entrenamiento actual.` },
+    { k: null, n: "Falta de un elemento esencial", org: "Lista de elementos y compra de bicicleta.", dato: "Sin datos para ponerle número: sigue siendo cualitativo." },
+    { k: null, n: "Llegar tarde", org: "Dos alarmas, revisión del vehículo y Waze.", dato: "Sin datos para ponerle número: sigue siendo cualitativo." },
+  ];
+  $("#ramas").innerHTML = ramas.map((r) => {
+    const sem = r.k ? semaforo(nivelP(p[r.k]) * CONSEC[r.k]) : "Gris";
+    const etiqueta = { Rojo: "riesgo alto", Amarillo: "riesgo medio", Verde: "riesgo bajo", Gris: "sin número" }[sem];
+    return `<article class="rama ${sem}"><div class="bar"></div><div class="body">
+      <div class="top"><span class="name">${r.n}</span><span class="p">${r.k ? pct(p[r.k]) : "—"}</span></div>
+      <span class="tag ${sem}">${etiqueta}</span>
+      <p class="dato">${r.dato}</p><p class="org">Organiza: ${r.org}</p></div></article>`;
+  }).join("");
+
+  // 2. Puntos
+  const nLes = Math.round(p.lesion * 100), nEnf = Math.round((1 - p.lesion) * p.enfermedad * 100);
+  $("#dots").innerHTML = Array.from({ length: 100 }, (_, i) =>
+    `<span class="dot ${i < nLes ? "les" : i < nLes + nEnf ? "enf" : ""}"></span>`).join("");
+  $("#k-cota").textContent = `${Math.round(cota * 100)}`;
+  const base = d.lesion[st.tasa].sin_control, ctrl = d.lesion[st.tasa].con_control;
+  $("#nota-control").textContent = st.carga === "si"
+    ? `Planificar la carga baja la probabilidad de lesión de ${pct(base)} a ${pct(ctrl)} (−${Math.round((1 - ctrl / base) * 100)} %). Ayuda, pero la lesión sigue siendo el riesgo más alto.`
+    : `Sin planificar la carga, la lesión es el riesgo más alto: ${pct(base)}. Prueba la otra opción.`;
+
+  // 3. Tiempo
+  const rng = $("#corte");
+  rng.min = st.dist === "sprint" ? 70 : 140; rng.max = st.dist === "sprint" ? 110 : 210; rng.value = st.corte;
+  $("#corte-val").textContent = hms(st.corte * 60);
+  $("#p-corte").textContent = pct(p.tiempo);
+  $("#real-nombre").textContent = `${d.carrera_real.nombre} (${hms(d.carrera_real.total)})`;
+  $("#segs").innerHTML = Object.keys(SEGN).map((s) => {
+    const [lo, me, hi] = d.segmentos[s], real = d.carrera_real[s];
+    const a = Math.min(lo, real) * 0.85, b = Math.max(hi, real) * 1.1, x = (v) => ((v - a) / (b - a)) * 100;
+    return `<div class="seg"><span class="lbl">${SEGN[s]}</span>
+      <div class="track" title="Rango ${hms(lo)} a ${hms(hi)}; más probable ${hms(me)}; carrera real ${hms(real)}">
+        <div class="rng" style="left:${x(lo)}%;width:${x(hi) - x(lo)}%;background:${SEGC[s]}"></div>
+        <div class="med" style="left:${x(me)}%"></div><div class="real" style="left:${x(real)}%"></div></div>
+      <span class="val">${hms(me)}</span></div>`;
+  }).join("");
+
+  // 4. Matriz
+  const dos = (largo, corto) => `<span class="largo">${largo}</span><span class="corto">${corto}</span>`;
+  const chips = { lesion: dos("Lesión", "Les."), enfermedad: dos("Enfermedad", "Enf."), natacion: dos("Natación", "Nat."), tiempo: dos("Tiempo", "Tie.") };
+  const CORTO_C = ["Insig.", "Menor", "Mod.", "Mayor", "Catas."];
+  let html = "";
+  for (let pr = 5; pr >= 1; pr--) {
+    html += `<div class="yl">${NOMBRE_P[pr - 1]}</div>`;
+    for (let c = 1; c <= 5; c++) {
+      const n = pr * c, cls = n >= 10 ? "r" : n >= 5 ? "a" : "v";
+      const aqui = Object.keys(chips).filter((k) => nivelP(p[k]) === pr && CONSEC[k] === c).map((k) => `<span class="chip">${chips[k]}</span>`).join("");
+      html += `<div class="cell ${cls}">${aqui}</div>`;
+    }
+  }
+  html += `<div></div>` + NOMBRE_C.map((n, i) => `<div class="xl">${dos(n, CORTO_C[i])}</div>`).join("");
+  $("#matriz").innerHTML = html;
+
+  // 5. Tabla
+  const filas = [
+    ["Miedo (ahogamiento)", "El riesgo principal.", `${pct(p.natacion)}: el menos probable. Está en la matriz por su consecuencia, no por su frecuencia.`],
+    ["Lesiones", "Consultaron expertos; solo hubo una caída.", `${pct(p.lesion)}: el riesgo más alto. Planificar la carga lo baja alrededor de una cuarta parte.`],
+    ["Descalificación por tiempo", "Se hizo el plan de entrenamiento.", `${pct(p.tiempo)} con un corte de ${hms(st.corte * 60)}: prácticamente nula para este atleta.`],
+    ["Enfermarse antes", "Bioseguridad, vacuna, vitaminas.", `${pct(p.enfermedad)} en la última semana; la FC en reposo sirve de alerta.`],
+    ["Elemento esencial y llegar tarde", "Listas, alarmas, revisión del vehículo.", "Sin datos para medirlos: siguen siendo cualitativos."],
+  ];
+  $("#tabla-org").innerHTML = filas.map((f) => `<tr><td><strong>${f[0]}</strong></td><td class="col-org">${f[1]}</td><td>${f[2]}</td></tr>`).join("");
+}
+
+function grupo(attr, key) {
+  document.querySelectorAll(`[data-${attr}]`).forEach((b) => b.addEventListener("click", () => {
+    st[key] = b.dataset[attr];
+    if (key === "dist") st.corte = CORTE_DEF[st.dist];
+    document.querySelectorAll(`[data-${attr}]`).forEach((o) => o.setAttribute("aria-pressed", o === b));
+    render();
+  }));
+}
+grupo("dist", "dist"); grupo("carga", "carga"); grupo("tasa", "tasa"); grupo("enf", "enf");
+$("#corte").addEventListener("input", (e) => { st.corte = +e.target.value; render(); });
+render();
+</script>
+</body>
+</html>

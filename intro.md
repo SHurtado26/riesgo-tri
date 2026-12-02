@@ -12,6 +12,11 @@ Estudiante de Ciencia de Datos, Universidad del Norte · Triatleta de la Liga de
 - El árbol es **cualitativo**. No dice qué tan probable es cada riesgo, cuál pesa más ni cuánto lo redujo cada control. Las normas con las que trabaja la consultora (**GTC 45**, **ISO 45001**) valoran el riesgo como **probabilidad × consecuencia**.
 :::
 
+:::{admonition} Tablero interactivo
+:class: note
+¿Sin tiempo para los notebooks? El **[tablero](https://shurtado26.github.io/riesgo-tri/tablero.html)** resume todo en una página: los seis riesgos con su probabilidad, interruptores para probar los controles, el tiempo de corte y la matriz de riesgos.
+:::
+
 ## El árbol de Organiza y lo que le falta
 
 | Riesgo | Control que reportó Organiza | Lo que no se puede saber con el árbol | Cómo se cuantifica aquí |
@@ -40,4 +45,4 @@ Los datos personales de Garmin no se publican; los notebooks se muestran con sus
 | 2 | [Análisis exploratorio](notebooks/01_eda.ipynb) | Terminada |
 | 3 | [Modelo de tiempo final](notebooks/02_modelo.ipynb) (Monte Carlo) validado contra las carreras reales | Terminada |
 | 4 | [Árbol de riesgos cuantificado](notebooks/03_riesgos.ipynb) y matriz GTC 45 inherente frente a residual | Terminada |
-| 5 | Tablero interactivo no técnico | En curso |
+| 5 | [Tablero interactivo](https://shurtado26.github.io/riesgo-tri/tablero.html) para lectores no técnicos | Terminada |

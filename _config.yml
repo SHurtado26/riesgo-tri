@@ -24,6 +24,9 @@ sphinx:
     html_show_copyright: true
     nb_code_prompt_show: "Ver código"
     nb_code_prompt_hide: "Ocultar código"
+    # Páginas HTML independientes que se publican en la raíz del sitio (tablero interactivo)
+    html_extra_path:
+      - interactivo
     # Necesario para que los gráficos de Plotly se dibujen en el libro
     html_js_files:
       - https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js

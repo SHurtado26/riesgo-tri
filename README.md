@@ -51,13 +51,21 @@ Resultados (Sprint Calima):
 - Enfermar en la última semana: 1,3–8,8 %. Descalificación por tiempo: 0,03 % con un corte de 1:30.
 - 4 de las 6 ramas se pueden cuantificar; equipo y llegada siguen siendo cualitativas.
 
-### Fase 5 – Tablero interactivo *(pendiente)*
-Página web no técnica: probabilidad de terminar, tiempo esperado, interruptores de controles y selector sprint/olímpico.
+### Fase 5 – Tablero interactivo (`src/exportar_tablero.py` → `interactivo/tablero.html`)
+Página para lectores no técnicos, publicada en https://shurtado26.github.io/riesgo-tri/tablero.html:
+- Selector sprint / olímpico, tiempo esperado y probabilidad de llegar a la salida y terminar.
+- Los seis riesgos del árbol con su probabilidad y su nivel (semáforo).
+- Interruptores para probar los controles (planificar la carga, estudio de referencia de lesiones, riesgo de enfermedad) y 100 puntos que muestran cuántos triatletas no terminarían.
+- Control deslizante del tiempo de corte, calculado sobre las 10 000 carreras simuladas, y tiempo por segmento con su rango.
+- Matriz de riesgos 5 × 5 que se actualiza con los controles.
+
+La página no necesita servidor: `exportar_tablero.py` calcula los datos y los inserta en la plantilla `src/plantilla_tablero.html`.
 
 ## Cómo ejecutarlo
 ```bash
 pip install -r requirements.txt
 python src/cargar_garmin.py          # requiere la carpeta de Garmin (GARMIN_DATA)
+python src/exportar_tablero.py       # regenera el tablero
 jupyter nbconvert --to notebook --execute notebooks/01_eda.ipynb
 ```
 
@@ -70,6 +78,7 @@ notebooks/02_modelo.ipynb     modelo de tiempo final y validación
 notebooks/03_riesgos.ipynb    árbol de riesgos cuantificado y matriz
 src/modelo_tiempo.py          capacidad, factor de competencia, Monte Carlo y modelos base
 src/riesgos.py                tasas publicadas, probabilidades por rama y matriz 5 × 5
+src/exportar_tablero.py       genera el tablero (interactivo/tablero.html)
 src/config.py                 rutas, distancias y colores
 src/cargar_garmin.py          carga, limpieza y carga de entrenamiento
 reports/figures/              gráficas interactivas (HTML)
