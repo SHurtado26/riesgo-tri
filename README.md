@@ -28,8 +28,18 @@ Resultados:
 - **Carga:** 6 % de los días con ACWR > 1,5 (zona de riesgo de lesión), con picos de 1,88 y 1,63 en las 6 semanas previas a cada carrera.
 - **FC en reposo:** alerta (+5 ppm) en el 11 % de los días; señal débil sobre la carga de los días siguientes.
 
-### Fase 3 – Modelo de tiempo final *(pendiente)*
-Monte Carlo por disciplina con factor de competencia. Validación con origen móvil (cada carrera se predice solo con entrenamientos anteriores) y comparación contra un modelo base (ritmo medio × distancia).
+### Fase 3 – Modelo de tiempo final (`src/modelo_tiempo.py`, `notebooks/02_modelo.ipynb`)
+- Tiempo por segmento = distancia ÷ (capacidad × factor de competencia). Capacidad: percentil 90 de las 8 semanas previas (bici ≥ 15 km; carrera ≥ 1 km llevada a la distancia de carrera con Riegel; natación, ritmo mediano de piscina). Factor: velocidad oficial ÷ capacidad, calibrado con carreras anteriores.
+- Monte Carlo de 10 000 carreras: bootstrap de las sesiones, variación del factor y estado de forma del día común a las tres disciplinas.
+- Validación con origen móvil frente a B1 (ritmo medio de entrenamiento) y B2 (persistencia de la última carrera).
+
+Resultados:
+- Sprint de Calima predicho solo con datos previos: **47 s de error medio por segmento**, frente a 106 s de B1 (−56 %) y 68 s de B2 (−31 %); +29 s en el total (0,7 %), dentro del intervalo del 80 %.
+- Factor de competencia estable entre carreras: bici 1,03–1,07; carrera a pie 0,85–0,88; natación 0,82–0,85.
+- Riesgo de descalificación por tiempo < 1 % con cortes por encima de 1:25:35 (sprint) y 2:49:10 (olímpico): para este atleta la rama es prácticamente nula.
+- Límite: una sola carrera de validación; el recorrido no está en el modelo.
+
+**Resultado para la hoja de vida:** modelo Monte Carlo del tiempo de triatlón con datos de Garmin; con validación de origen móvil redujo el error por segmento 56 % frente al ritmo medio de entrenamiento y 31 % frente a la persistencia.
 
 ### Fase 4 – Árbol de fallas cuantificado *(pendiente)*
 Las 6 ramas de Organiza con probabilidad (datos propios y tasas publicadas, citadas), matriz GTC 45 de riesgo inherente frente a residual y contribución de cada control.
@@ -49,6 +59,8 @@ jupyter nbconvert --to notebook --execute notebooks/01_eda.ipynb
 data/carreras_oficiales.csv   resultados oficiales por segmento
 data/raw/, data/processed/    datos personales (no se suben)
 notebooks/01_eda.ipynb        análisis exploratorio
+notebooks/02_modelo.ipynb     modelo de tiempo final y validación
+src/modelo_tiempo.py          capacidad, factor de competencia, Monte Carlo y modelos base
 src/config.py                 rutas, distancias y colores
 src/cargar_garmin.py          carga, limpieza y carga de entrenamiento
 reports/figures/              gráficas interactivas (HTML)
@@ -57,6 +69,7 @@ reports/figures/              gráficas interactivas (HTML)
 ## Referencias
 - Organiza OEC S.A.S. *¿Cómo terminar un triatlón sin morir en el intento? La gestión integral de riesgos aplicada a los deportes.* https://www.organizaoec.com/
 - Edwards, S. (1993). *The Heart Rate Monitor Book.* (TRIMP por zonas)
+- Riegel, P. S. (1981). Athletic records and human endurance. *American Scientist*, 69(3), 285–290.
 - Gabbett, T. J. (2016). The training–injury prevention paradox. *British Journal of Sports Medicine*, 50(5), 273–280.
 - Williams, S. et al. (2017). Better way to determine the acute:chronic workload ratio? *British Journal of Sports Medicine*, 51(3), 209–210.
 - ICONTEC. GTC 45: Guía para la identificación de los peligros y la valoración de los riesgos en seguridad y salud ocupacional.

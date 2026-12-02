@@ -2,3 +2,4 @@ format: jb-book
 root: intro
 chapters:
   - file: notebooks/01_eda
+  - file: notebooks/02_modelo
