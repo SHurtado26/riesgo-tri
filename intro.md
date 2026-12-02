@@ -39,5 +39,5 @@ Los datos personales de Garmin no se publican; los notebooks se muestran con sus
 | 1 | Carga y limpieza de datos de Garmin; carga de entrenamiento (TRIMP, ACWR) | Terminada |
 | 2 | [Análisis exploratorio](notebooks/01_eda.ipynb) | Terminada |
 | 3 | [Modelo de tiempo final](notebooks/02_modelo.ipynb) (Monte Carlo) validado contra las carreras reales | Terminada |
-| 4 | Árbol de riesgos cuantificado y matriz GTC 45 inherente frente a residual | En curso |
-| 5 | Tablero interactivo no técnico | Pendiente |
+| 4 | [Árbol de riesgos cuantificado](notebooks/03_riesgos.ipynb) y matriz GTC 45 inherente frente a residual | Terminada |
+| 5 | Tablero interactivo no técnico | En curso |

@@ -3,3 +3,4 @@ root: intro
 chapters:
   - file: notebooks/01_eda
   - file: notebooks/02_modelo
+  - file: notebooks/03_riesgos

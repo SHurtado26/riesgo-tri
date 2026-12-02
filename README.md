@@ -39,10 +39,17 @@ Resultados:
 - Riesgo de descalificación por tiempo < 1 % con cortes por encima de 1:25:35 (sprint) y 2:49:10 (olímpico): para este atleta la rama es prácticamente nula.
 - Límite: una sola carrera de validación; el recorrido no está en el modelo.
 
-**Resultado para la hoja de vida:** modelo Monte Carlo del tiempo de triatlón con datos de Garmin; con validación de origen móvil redujo el error por segmento 56 % frente al ritmo medio de entrenamiento y 31 % frente a la persistencia.
 
-### Fase 4 – Árbol de fallas cuantificado *(pendiente)*
-Las 6 ramas de Organiza con probabilidad (datos propios y tasas publicadas, citadas), matriz GTC 45 de riesgo inherente frente a residual y contribución de cada control.
+### Fase 4 – Árbol de riesgos cuantificado (`src/riesgos.py`, `notebooks/03_riesgos.ipynb`)
+- Cada rama como probabilidad × consecuencia en una matriz 5 × 5 (lógica GTC 45 / ISO 45001): verde 1–4, amarillo 5–9, rojo 10–25.
+- Lesión: proceso de Poisson con tasas publicadas (2,39–4,6 por 1000 h) sobre las horas reales de las 6 semanas previas; días con ACWR > 1,5 con riesgo relativo 2 (supuesto, con sensibilidad).
+- Enfermedad: 1,8–13,1 por 1000 días-atleta en la última semana. Incidente grave en natación: 2,40 por 100 000 hombres × 75 % en la natación. Tiempo: Monte Carlo de la Fase 3.
+
+Resultados (Sprint Calima):
+- **La lesión es el único riesgo en rojo** (6–11 %); planificar la carga (ACWR ≤ 1,3) lo baja 25 %, de 11,0 % a 8,2 %.
+- El ahogamiento, el riesgo principal de Organiza, tiene < 2 en 100 000: amarillo solo por su consecuencia.
+- Enfermar en la última semana: 1,3–8,8 %. Descalificación por tiempo: 0,03 % con un corte de 1:30.
+- 4 de las 6 ramas se pueden cuantificar; equipo y llegada siguen siendo cualitativas.
 
 ### Fase 5 – Tablero interactivo *(pendiente)*
 Página web no técnica: probabilidad de terminar, tiempo esperado, interruptores de controles y selector sprint/olímpico.
@@ -60,7 +67,9 @@ data/carreras_oficiales.csv   resultados oficiales por segmento
 data/raw/, data/processed/    datos personales (no se suben)
 notebooks/01_eda.ipynb        análisis exploratorio
 notebooks/02_modelo.ipynb     modelo de tiempo final y validación
+notebooks/03_riesgos.ipynb    árbol de riesgos cuantificado y matriz
 src/modelo_tiempo.py          capacidad, factor de competencia, Monte Carlo y modelos base
+src/riesgos.py                tasas publicadas, probabilidades por rama y matriz 5 × 5
 src/config.py                 rutas, distancias y colores
 src/cargar_garmin.py          carga, limpieza y carga de entrenamiento
 reports/figures/              gráficas interactivas (HTML)
@@ -70,6 +79,11 @@ reports/figures/              gráficas interactivas (HTML)
 - Organiza OEC S.A.S. *¿Cómo terminar un triatlón sin morir en el intento? La gestión integral de riesgos aplicada a los deportes.* https://www.organizaoec.com/
 - Edwards, S. (1993). *The Heart Rate Monitor Book.* (TRIMP por zonas)
 - Riegel, P. S. (1981). Athletic records and human endurance. *American Scientist*, 69(3), 285–290.
+- Burns, J., Keenan, A. M., & Redmond, A. C. (2003). Factors associated with triathlon-related overuse injuries. *J Orthop Sports Phys Ther*, 33(4), 177–184.
+- Guevara, S. A. et al. (2024). Injury and illness in short-course triathletes: A systematic review. *Journal of Sport and Health Science*.
+- Harris, K. M. et al. (2017). Death and cardiac arrest in U.S. triathlon participants, 1985 to 2016: A case series. *Annals of Internal Medicine*, 167(8), 529–535.
+- Hulin, B. T., Gabbett, T. J., Caputi, P., Lawson, D. W., & Sampson, J. A. (2016). Low chronic workload and the acute:chronic workload ratio are more predictive of injury than between-match recovery time. *Br J Sports Med*, 50(16), 1008–1012.
+- Minghelli, B. et al. (2020). Triathlon-related musculoskeletal injuries: a study on a Portuguese Triathlon Championship. *Rev Assoc Med Bras*, 66(11). doi:10.1590/1806-9282.66.11.1536
 - Gabbett, T. J. (2016). The training–injury prevention paradox. *British Journal of Sports Medicine*, 50(5), 273–280.
 - Williams, S. et al. (2017). Better way to determine the acute:chronic workload ratio? *British Journal of Sports Medicine*, 51(3), 209–210.
 - ICONTEC. GTC 45: Guía para la identificación de los peligros y la valoración de los riesgos en seguridad y salud ocupacional.
