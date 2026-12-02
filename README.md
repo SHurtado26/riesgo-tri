@@ -1,5 +1,7 @@
 # ¿Cómo terminar un triatlón sin morir en el intento? — versión cuantitativa
 
+📖 **Versión web (Jupyter Book):** https://shurtado26.github.io/riesgo-tri
+
 ## Pregunta problema
 ¿Qué tan probable es **no terminar** un triatlón sprint (750 m / 20 km / 5 km), qué rama del árbol de riesgos pesa más y **cuánto reduce el riesgo cada control**? Como apartado, la misma pregunta para la distancia olímpica (1,5 km / 40 km / 10 km).
 
