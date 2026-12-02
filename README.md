@@ -1,7 +1,5 @@
 # ¿Cómo terminar un triatlón sin morir en el intento? — versión cuantitativa
 
-**Tipo:** proyecto personal, inspirado en la presentación homónima de Organiza OEC S.A.S. (Gestión Integral de Riesgo). No fue encargado por la empresa ni usa sus datos. · **Estado:** en curso (Fases 1 y 2 terminadas)
-
 ## Pregunta problema
 ¿Qué tan probable es **no terminar** un triatlón sprint (750 m / 20 km / 5 km), qué rama del árbol de riesgos pesa más y **cuánto reduce el riesgo cada control**? Como apartado, la misma pregunta para la distancia olímpica (1,5 km / 40 km / 10 km).
 
