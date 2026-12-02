@@ -10,22 +10,22 @@
 ## Datos
 - **Garmin Connect** del autor: 388 días (10-11-2025 a 02-12-2026), 377 actividades válidas de natación, ciclismo y carrera, con zonas de FC, más FC en reposo, estrés y Body Battery diarios. Se descargan con un sincronizador diario basado en [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) y **no se publican**. El proyecto lee la carpeta local (variable `GARMIN_DATA`, por defecto `~/Downloads/garmin/data`). No se usan coordenadas GPS ni nombres de lugar.
 - **Resultados oficiales** (`data/carreras_oficiales.csv`): tiempos por segmento del Sprint Calima Lake (Copa Colombia, 25-10-2026, aliencrono.com) y del Olímpico 5150 Barranquilla (06-09-2026, app IRONMAN).
-- **Limitaciones:** el reloj no mide VFC ni Training Readiness; el sueño solo aparece en 21 días; la natación tiene 11 sesiones registradas, ninguna en aguas abiertas.
+- **Limitaciones:** el reloj no mide VFC ni Training Readiness; el sueño solo aparece en 21 días; la natación se hizo casi siempre sin reloj (11 sesiones registradas), así que su volumen se declara no observado y se modela por rendimiento: tiempos oficiales en aguas abiertas y ritmo de piscina como referencia.
 
 ## Metodología
 
 ### Fase 1 – Carga y limpieza (`src/cargar_garmin.py`)
 - Una fila por actividad: deporte, entorno (exterior, interior, piscina), distancia, tiempo en movimiento, velocidad, ritmo, FC y minutos por zona.
 - Descarte de registros fuera de rango (velocidades imposibles, distancias < 100 m).
-- Carga por actividad con **TRIMP de Edwards** (minutos por zona × 1 a 5); carga diaria, **ATL** (7 d), **CTL** (42 d) y **ACWR** = ATL/CTL.
+- Carga por actividad con **TRIMP de Edwards** (minutos por zona × 1 a 5); carga diaria con ciclismo y carrera (la natación registrada es parcial y metería picos falsos), **ATL** (7 d), **CTL** (42 d) y **ACWR** = ATL/CTL.
 - Detección de *brick* (carrera que empieza ≤ 15 min después de una bici).
 - Salidas: `data/processed/actividades.csv` y `data/processed/diario.csv` (no se suben).
 
 ### Fase 2 – Análisis exploratorio (`notebooks/01_eda.ipynb`)
 Resultados:
-- **Natación, la rama más débil:** 11 sesiones en un año (13 % de las semanas), 0 en las 6 semanas previas al sprint. Es la rama que Organiza calificó como la más grave.
+- **Natación:** en aguas abiertas nada entre un 7 % y un 10 % más lento que en piscina (1:32 frente a 1:38–1:41 /100 m). Ese factor es la entrada de natación del modelo.
 - **En competencia rinde por encima de lo que entrena:** el ritmo del olímpico en bici (36,2 km/h) se igualó en 4 de 92 sesiones largas. El modelo necesita un factor de competencia.
-- **Carga:** 6 % de los días con ACWR > 1,5 (zona de riesgo de lesión), con picos de 1,87 y 1,67 en las 6 semanas previas a cada carrera.
+- **Carga:** 6 % de los días con ACWR > 1,5 (zona de riesgo de lesión), con picos de 1,88 y 1,63 en las 6 semanas previas a cada carrera.
 - **FC en reposo:** alerta (+5 ppm) en el 11 % de los días; señal débil sobre la carga de los días siguientes.
 
 ### Fase 3 – Modelo de tiempo final *(pendiente)*
@@ -51,7 +51,7 @@ data/raw/, data/processed/    datos personales (no se suben)
 notebooks/01_eda.ipynb        análisis exploratorio
 src/config.py                 rutas, distancias y colores
 src/cargar_garmin.py          carga, limpieza y carga de entrenamiento
-reports/figures/              figuras generadas
+reports/figures/              gráficas interactivas (HTML)
 ```
 
 ## Referencias

@@ -145,17 +145,18 @@ def _ewma(s: pd.Series, dias: int, semilla: float) -> pd.Series:
 
 
 def agregar_carga(diario: pd.DataFrame, act: pd.DataFrame) -> pd.DataFrame:
-    """Carga diaria (suma de TRIMP), ATL (7 d), CTL (42 d) y ACWR = ATL/CTL.
+    """Carga diaria (TRIMP de ciclismo y carrera), ATL (7 d), CTL (42 d) y ACWR = ATL/CTL.
 
     Medias móviles exponenciales (Williams et al., 2017). El ACWR de los
     primeros 42 días no es confiable porque la CTL aún se está formando.
     """
-    carga = act.groupby("fecha")["trimp"].sum()
-    idx = pd.date_range(min(diario.index.min(), carga.index.min()), diario.index.max(), freq="D")
+    idx = pd.date_range(min(diario.index.min(), act["fecha"].min()), diario.index.max(), freq="D")
     out = diario.reindex(idx)
-    out["carga"] = carga.reindex(idx).fillna(0)
     for dep in ("natacion", "ciclismo", "carrera"):
         out[f"carga_{dep}"] = act[act["deporte"] == dep].groupby("fecha")["trimp"].sum().reindex(idx).fillna(0)
+    # La natación se hizo casi siempre sin reloj: incluir las pocas sesiones registradas
+    # metería picos falsos. La carga se calcula con ciclismo y carrera, que están completos.
+    out["carga"] = out["carga_ciclismo"] + out["carga_carrera"]
     # Semilla = carga media de los primeros 42 días (si no, la media arranca en el valor del día 1)
     semilla = out["carga"].iloc[:42].mean()
     out["atl"] = _ewma(out["carga"], 7, semilla)
